@@ -293,35 +293,32 @@ const day_to_elp=(car)=>D("1/3","日","— 飞离 ELP","17:14",[
  B("18:45-20:45","log","安检 · 候机 · 20:45 起飞",{poi:"elp",n:"已订 WN1902 ELP 20:45 → LAS 21:40，转 WN4436 LAS 22:45 → SFO 00:30（1/4）；Basic 票只含随身，托运 $45/件；落 SFO 不是 SJC，凌晨回家方式先想好"})],"最后一天不用赶：航班 20:45，Guadalupe 可以多走一段，El Paso 吃顿正经晚饭");
 
 /* ---- v3.4 城市版：12/30 ABQ、12/31 Santa Fe 跨年、1/1 White Sands、1/2 Carlsbad Caverns ---- */
-const day_to_abq=D("12/30","三","Albuquerque Old Town","17:04",[
+const day_to_abq=D("12/30","三","Santa Fe","17:04",[
  B("09:00-12:15","drive","Farmington → US-550（Nageezi、Cuba）→ Bernalillo → I-25 → Old Town",{leg:["farmington_oldtown"],n:"184 mi · 3.25 h；Cuba 加油、上厕所"}),
- B("12:15-13:15","meal","Old Town 午餐（Church Street Café / Duran Central Pharmacy）",{poi:"abqoldtown",n:"酒店在 Old Town 边上就先放行李"}),
- B("13:15-14:45","play","Old Town：San Felipe de Neri 教堂（1793）、广场、工艺品店、Breaking Bad 周边店",{poi:"abqoldtown"}),
- B("14:45-15:20","drive","Old Town → I-40 东 → Tramway Blvd → Sandia Peak Tramway",{leg:["oldtown_sandiatram"],n:"16 mi · 30 min"}),
- B("15:20-17:30","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"12/30 开到 20:00；往返约 $35/人；山顶约 -10 °C 要全副保暖；大风停运；日落 17:04，看完下山排队 20–30 min"}),
- B("17:30-18:15","drive","缆车 → I-40 西 → ABQ BioPark 植物园",{leg:["sandiatram_biopark"],n:"17 mi · 35 min"}),
- B("18:15-19:45","play","River of Lights 灯展（12/30 是本季最后一晚）",{poi:"biopark",n:"17:00–22:00；分时段票，River of Lights 官网提前买；800 多组灯雕，走一圈 1–1.5 h"}),
- B("19:45-20:00","drive","→ Old Town 入住",{leg:["biopark_oldtown"]}),
- B("20:00-21:15","meal","晚餐（Sawmill Market 美食广场 / Old Town）",{poi:"abqoldtown"})],"城市日：Hampton 9:00 退房。缆车看天气，大风停运就改 Petroglyph 国家保护区 Boca Negra 岩画（1 h）或 Nob Hill 逛街");
+ B("12:15-13:15","meal","Old Town 午餐（Church Street Café / Duran Central Pharmacy）",{poi:"abqoldtown"}),
+ B("13:15-14:30","play","Old Town：San Felipe de Neri 教堂（1793）、广场、工艺品店、Breaking Bad 周边店",{poi:"abqoldtown",n:"印第安首饰比 Santa Fe 便宜，想买在这里买"}),
+ B("14:30-15:05","drive","Old Town → I-40 东 → Tramway Blvd → Sandia Peak Tramway",{leg:["oldtown_sandiatram"],n:"16 mi · 30 min"}),
+ B("15:05-17:20","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"12/30 开到 20:00；往返约 $35/人；山顶约 -10 °C 要全副保暖；大风停运；日落 17:04，看完下山排队 20–30 min"}),
+ B("17:20-18:30","drive","缆车 → I-25 北 → Santa Fe",{leg:["sandiatram_santafe"],n:"60 mi · 1 h；天黑开高速"}),
+ B("18:30-19:00","log","入住（两晚同一家，住 Plaza 步行范围内）",{poi:"santafe"}),
+ B("19:00-20:30","meal","晚餐 · 饭后 Plaza / Canyon Road 看圣诞灯",{poi:"santafe",n:"12/30 先把灯看了，12/31 晚上 Plaza 人多"})],"城市日：Hampton 9:00 退房。缆车看天气，大风停运就改 Petroglyph 国家保护区 Boca Negra 岩画（1 h）。想看 River of Lights 灯展（ABQ BioPark，12/30 本季最后一晚，17–22 点分时段票）就缆车后去，21:00 才到 Santa Fe，晚饭要晚");
 const day_to_santafe=D("12/31","四","Santa Fe","17:00",[
- B("10:00-11:00","drive","Old Town → I-40 东 → NM-14 Turquoise Trail → Madrid",{leg:["oldtown_madrid"],n:"47 mi · 1 h；不走 I-25 的风景路，Sandia 山东坡"}),
- B("11:00-11:45","play","Madrid 旧矿镇：一条街的画廊、Mine Shaft Tavern、圣诞灯",{poi:"madrid",n:"元旦前后部分店关门，纯逛 45 min"}),
- B("11:45-12:30","drive","Madrid → NM-14 → Cerrillos → Santa Fe",{leg:["madrid_santafe"],n:"28 mi · 45 min"}),
- B("12:30-13:30","meal","Santa Fe 午餐（The Shed / Tia Sophia's / Plaza Café）",{poi:"santafe",n:"The Shed 不接受订位，排 20–40 min；车停 Water St 停车楼"}),
+ B("10:00-10:15","drive","酒店 → Cerrillos Rd → Meow Wolf",{leg:["santafe_meowwolf"]}),
+ B("10:15-12:00","play","Meow Wolf · House of Eternal Return（沉浸式艺术迷宫，一栋房子里钻冰箱、爬壁炉）",{poi:"meowwolf",n:"12/31 开 10:00–17:00；约 $50/人，提前买分时段票；不感兴趣就睡到 11 点，直接去 Railyard 逛"}),
+ B("12:00-12:15","drive","Meow Wolf → 老城",{leg:["meowwolf_santafe"],n:"车停 Water St / Sandoval 停车楼，之后全程步行"}),
+ B("12:15-13:30","meal","Santa Fe 午餐（The Shed / Tia Sophia's / Plaza Café）",{poi:"santafe",n:"The Shed 不接受订位，排 20–40 min"}),
  B("13:30-14:45","play","Georgia O'Keeffe 博物馆",{poi:"okeeffe",n:"12/31 只开到 15:00，提前网上买票（约 $22）；不感兴趣就换 Palace of the Governors / 新墨西哥历史博物馆"}),
  B("14:45-16:00","play","Plaza → Palace of the Governors 门廊原住民首饰摊 → St. Francis 大教堂 → Loretto Chapel 螺旋楼梯 → San Miguel Mission",{poi:"loretto",n:"Loretto $5；全程步行约 1.5 km"}),
- B("16:00-17:30","play","Canyon Road 画廊街，天黑看 farolito 灯",{poi:"canyonroad",n:"日落 17:00；100 多家画廊多在 17:00 关门，灯饰天黑后更好看"}),
- B("17:30-18:00","log","入住",{poi:"santafe",n:"住 Plaza 步行范围内，晚上活动完走回去"}),
+ B("16:00-17:30","play","Canyon Road 画廊街，天黑看 farolito 灯",{poi:"canyonroad",n:"日落 17:00；100 多家画廊多在 17:00 关门，灯饰天黑后更好看；也可换 Cross of the Martyrs 看日落俯瞰全城"}),
+ B("17:30-18:00","rest","回酒店歇一下",{poi:"santafe"}),
  B("18:00-19:45","meal","跨年晚餐",{poi:"santafe",n:"12/31 餐厅几乎全要订位，现在就订"}),
- B("20:00-22:00","play","New Year's Eve on the Plaza：免费，现场乐队、食物车、取暖站；午夜 Zia Rising 倒数 + 烟花",{poi:"santafe",n:"20:00 开始到 00:15 过；人多穿够；不熬夜就看完乐队回酒店"})],"跨年在 Santa Fe：酒店、晚餐都要提前订；Plaza 周边 12/31 晚上封路，车停 Water St / Sandoval 停车楼");
+ B("20:00-22:00","play","New Year's Eve on the Plaza：免费，现场乐队、食物车、取暖站；午夜 Zia Rising 倒数 + 烟花",{poi:"santafe",n:"20:00 开始到 00:15 过；人多穿够；不熬夜就看完乐队走回酒店"})],"跨年在 Santa Fe：整天不开长途；晚餐要提前订；Plaza 周边 12/31 晚上封路");
 const day_santafe_to_alamogordo=D("1/1","五","Alamogordo","17:09",[
- B("10:00-10:15","drive","Santa Fe → Cerrillos Rd → Meow Wolf",{leg:["santafe_meowwolf"]}),
- B("10:15-12:00","play","Meow Wolf · House of Eternal Return（沉浸式艺术迷宫，一栋房子里钻冰箱、爬壁炉）",{poi:"meowwolf",n:"元旦开门，具体时间查官网；约 $50/人，提前买分时段票；不去就睡到 11 点再出发"}),
- B("12:00-15:45","drive","Meow Wolf → US-285 南 → Vaughn → US-54 → Carrizozo → Alamogordo",{leg:["meowwolf_alamogordo"],n:"约 215–235 mi · 3.75 h；Vaughn / Carrizozo 几乎没有像样的午餐，出发前在 Santa Fe 买好；Alamogordo 不进城直接去白沙"}),
- B("15:45-16:05","drive","→ White Sands 入口（US-70 西）",{leg:["alamogordo_whitesands"]}),
- B("16:05-17:50","play","White Sands：Interdune Boardwalk → Dunes Drive 尽头爬沙丘看日落",{poi:"whitesands",n:"日落 17:09，日落后约 1 h 关门（18:00 前出）；元旦开园，游客中心可能关；$25/车；前一天查 nps.gov/whsa 有无导弹试验封路"}),
+ B("10:00-13:45","drive","Santa Fe → US-285 南 → Vaughn → US-54 → Carrizozo → Alamogordo",{leg:["santafe_alamogordo"],n:"约 215–235 mi · 3.75 h；Vaughn / Carrizozo 几乎没有像样的午餐，出发前在 Santa Fe 买好；Alamogordo 不进城直接去白沙"}),
+ B("13:45-14:05","drive","→ White Sands 入口（US-70 西）",{leg:["alamogordo_whitesands"]}),
+ B("14:05-17:50","play","White Sands：Dune Life Nature Trail → Interdune Boardwalk → Dunes Drive 尽头爬沙丘、滑沙、看日落",{poi:"whitesands",n:"日落 17:09，日落后约 1 h 关门（18:00 前出）；元旦开园，游客中心可能关；$25/车；滑沙板游客中心有卖/租；前一天查 nps.gov/whsa 有无导弹试验封路"}),
  B("17:50-18:10","drive","回 Alamogordo 入住",{leg:["whitesands_alamogordo"]}),
- B("18:30-20:00","meal","元旦晚餐",{poi:"alamogordo"})],"元旦：Meow Wolf 可选，想在白沙多待就不去，11:00 出发 14:45 到白沙");
+ B("18:30-20:00","meal","元旦晚餐",{poi:"alamogordo"})],"元旦：昨晚熬夜的话晚点出发也行，白沙 15:30 前到就够看日落");
 const day_alamogordo_caverns=D("1/2","六","Carlsbad","17:03",[
  B("09:00-09:35","drive","Alamogordo → US-82 上山 → Cloudcroft",{leg:["alamogordo_cloudcroft"],n:"雪天改 US-70 经 Roswell 直接去 Carlsbad（205 mi · 3.5 h），洞穴改 1/3 早上"}),
  B("09:35-10:00","play","Cloudcroft 路过停 25 min（山顶小镇，海拔 2,600 m）",{poi:"cloudcroft"}),
