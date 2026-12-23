@@ -194,48 +194,48 @@ const D=(date,dow,stay,sunset,blocks,note)=>({date,dow,stay,sunset,blocks,note})
 const RD=(d,date,dow,note)=>Object.assign({},d,{date,dow},note!==undefined?{note}:{}); // 同一天内容换个日期（方案 B 整体后移一天）
 
 const day_phx_arrive=(car)=>D("12/24","四","Scottsdale（Omni Montelucia）","17:24",[
- B("19:05-19:50","log","PHX 落地 · 取车"+car,{poi:"phx",n:"已订 WN3864：SJC 16:15 → PHX 19:05（山地时间）；Avis 已订 19:30 取车，中型 SUV（Mazda CX-50 级），机场店 24 h"}),
+ B("19:05-19:50","log","PHX 落地 · 取车"+car,{poi:"phx",n:"已订 WN3864：SJC 16:15 → PHX 19:05（山地时间）；Avis 已订 19:30 取车，中型 SUV（Mazda CX-50 级），机场店 24 h。下机 → Sky Train 8 min 到租车中心 → 柜台，实际约 20:00 拿到车。取车时：问含多少英里（合同有 $0.20/mi 超里程条款，全程 1,784 mi）、有没有 AWD、备胎是否全尺寸；Avis 合同禁止非铺装路，土路出事 LDW 失效"}),
  B("19:50-20:20","drive","PHX → AZ-51 → Omni Scottsdale Resort at Montelucia",{leg:["phx_omni"],n:"8.6 mi · 20 min"}),
- B("20:20-20:45","log","入住（Chase Travel 已订两晚，12/26 退房）",{poi:"omni",n:"Chase The Edit：两人每日早餐、$100 消费额度、有房升级；自助停车 $30/晚另付"}),
- B("20:45-21:45","meal","晚餐（酒店 Prado / Mbar，或 Lincoln Dr 沿线）",{poi:"omni",n:"到得晚，先查酒店餐厅几点关；不行就机场附近买了带回"})],"落地日：19:05 落地，只开 20 分钟，到酒店直接睡");
+ B("20:20-20:45","log","入住（Chase Travel 已订两晚，12/26 退房）",{poi:"omni",n:"同行人办入住、带订房卡，备好 Chase 行程单；Chase The Edit：两人每日早餐、$100 消费额度、有房升级；自助停车 $30/晚另付"}),
+ B("20:45-21:45","meal","晚餐（酒店 Mbar 开得晚；Prado 查末单时间）",{poi:"omni",n:"实际 21:00 左右才能坐下；不行就机场附近买了带回"})],"落地日：19:05 落地，只开 20 分钟，到酒店直接睡");
 const day_phx_xmas=D("12/25","五","Scottsdale（Omni Montelucia）","17:25",[
  B("10:00-12:30","rest","酒店躺平（睁眼就吃早饭，泳池 / 温泉 / 补觉）",{poi:"omni",n:"圣诞节博物馆、植物园多关门，本来就没什么可去"}),
  B("12:30-14:00","meal","午餐",{poi:"omni",n:"提前查圣诞节营业的餐厅，很多店关门"}),
  B("14:00-17:00","rest","酒店休整",{poi:"omni",n:"想出门：South Mountain · Dobbins Lookout 开车上山看全城（往返 1 h），或 Old Town Scottsdale 散步"}),
- B("17:00-18:30","meal","圣诞晚餐",{poi:"scottsdale",n:"一定要订位，圣诞当天开门的餐厅少"})],"圣诞节：整天在酒店，倒时差、补给；明早 10:00 退房出发");
+ B("17:00-18:30","meal","圣诞晚餐：Prado（Omni 内）",{poi:"omni",n:"12/25 16:00–21:00 营业，必须订位：(480) 627-3004 或 OpenTable；不用出门"})],"圣诞节：整天在酒店，倒时差、补给；明早 10:00 退房出发");
 const day_to_gc=(date,dow,extra)=>D(date,dow,"Tusayan（Red Feather Lodge）","17:19",[
  B("10:00-13:45","drive","Scottsdale → AZ-51 → I-17 → Flagstaff → AZ-64 → Tusayan",{leg:["omni_tusayan"],n:"223 mi · 3.5–3.75 h；Omni 退房 10:00"}),
- B("13:45-14:30","meal","Tusayan 午餐 · 放行李",{poi:"tusayan"}),
- B("14:30-14:45","drive","进园 → Mather Point",{leg:["tusayan_mather"]}),
+ B("13:45-14:30","meal","Tusayan 午餐 · Red Feather 寄存行李",{poi:"tusayan",n:"入住 16:00 起（窗口 16:00–24:00），14:00 只能寄存；晚饭前后再办入住，同行人办入住、带订房卡，押金 $10"}),
+ B("14:30-14:45","drive","进园 → Mather Point",{leg:["tusayan_mather"],n:"圣诞周末南门排队 15–30 min；先买好年票 / 电子门票（recreation.gov）走快速道。非美国居民 2026 起每人加收 $100，带证件"}),
  B("14:45-15:45","play","Mather Point → Rim Trail → Yavapai Point",{poi:"mather"}),
- B("15:45-16:45","play","Hermit Rd：Hopi / Mohave Point（12–2 月可自驾）",{poi:"hopi"}),
+ B("15:45-16:45","play","Hermit Rd：Hopi / Mohave Point（12–2 月可自驾）",{poi:"hopi",n:"NPS 提示圣诞 / 元旦周中午后到日落 Hermit Rd 拥堵，堵就改 Mather / Yavapai 看日落"}),
  B("16:45-17:30","play","日落（Hopi Point 或 Mather Point）",{poi:"hopi",n:"日落约 17:19，很冷，带手套"}),
  B("18:00-19:30","meal","晚餐（Tusayan）",{poi:"tusayan"})],extra);
 const day_gc_to_page=(date,dow)=>D(date,dow,"Page（Comfort Inn & Suites）","17:18",[
- B("10:00-11:30","play","Rim Trail：Yavapai 地质博物馆 → Trail of Time → Grand Canyon Village",{poi:"mather",n:"博物馆 8:00–19:00 开，落地窗看峡谷最暖和；步道平路 1.3 mi，边走边看"}),
- B("11:30-12:00","play","Bright Angel 步道口往下走到第一个石门洞看一眼（来回 0.4 mi）",{poi:"gcvillage",n:"冬天头几百米有冰，没钉鞋就只在步道口看；想多走到 1.5 Mile Resthouse 要 2 h"}),
- B("12:00-13:00","meal","El Tovar / Bright Angel Lodge 午餐（峡谷边）",{poi:"gcvillage",n:"El Tovar 午餐不用订位，Hopi House 可逛"}),
+ B("10:00-11:30","play","Rim Trail：Yavapai 地质博物馆 → Trail of Time → Grand Canyon Village",{poi:"mather",n:"博物馆 8:00–18:00 开，落地窗看峡谷最暖和；步道平路 1.3 mi，边走边看"}),
+ B("11:30-12:00","play","Bright Angel 步道口往下走到第一个石门洞看一眼（来回 0.4 mi）",{poi:"gcvillage",n:"头几百米朝北，12 月压实雪变冰，穿冰爪再下；想多走到 1.5 Mile Resthouse 要 2 h"}),
+ B("12:00-13:00","meal","El Tovar / Bright Angel Lodge 午餐（峡谷边）",{poi:"gcvillage",n:"El Tovar 午餐 11:00–14:30，NPS 写午晚餐需预订：Tock 上订 12:00；订不到就 Bright Angel Lodge 不用订；Hopi House 可逛"}),
  B("13:00-14:00","drive","Desert View Drive 往东：Grandview、Lipan Point 各停 10 min",{leg:["tusayan_mather","mather_desertview"],n:"只进正规停车场，路肩临停罚 $190+"}),
  B("14:00-14:40","play","Desert View Watchtower（9:00–日落开，可上塔）",{poi:"desertview"}),
  B("14:40-15:20","drive","Desert View → 东门出园 → Cameron",{leg:["desertview_cameron"]}),
  B("15:20-15:35","rest","Cameron Trading Post 快速逛 / 上厕所（可不停）",{poi:"cameron"}),
- B("15:35-17:15","drive","Cameron → US-89 → Page",{leg:["cameron_page"],n:"82 mi · 1.5 h；16:55 左右路过 Horseshoe Bend 正好日落，想停就停（$10，来回 1.5 mi，日落 17:18）"}),
- B("17:15-17:45","log","Page 入住",{poi:"page"}),
+ B("15:35-17:15","drive","Cameron → US-89 → Page",{leg:["cameron_page"],n:"82 mi · 1.5 h；路过 Horseshoe Bend 不停：按这个时间 17:05 才到，日落 17:18 停车场就停止放车，走到崖边天已黑。真想去就砍 Cameron、瞭望塔缩到 25 min，16:30 到；$10/车，节假日周末只收现金。US-89 保留地散养牛马，天黑后慢"}),
+ B("17:15-17:45","log","Page 入住 Comfort Inn & Suites（890 Haul Rd）",{poi:"page",n:"同行人办入住、带订房卡；含早餐"}),
  B("18:00-19:30","meal","晚餐（El Tapatio 墨西哥菜，小红书推荐，两人一份够）",{poi:"page",n:"镇里 Shell 加油站后的 Biidi the Arch 小洞穴（1501 AZ-98）饭后 10 min 可逛"})],"大峡谷多玩半天：上午 Rim Trail + 村里午餐 + Desert View Drive；Toadstool / 鲍威尔湖挪到次日早上");
 const day_mv=D("12/28","一","Monument Valley（The View Hotel）","17:15",[
  B("09:00-09:35","drive","Page → US-89 北 → 过州界 → Toadstool Hoodoos 停车场",{leg:["page_toadstool"],n:"29 mi；12 月犹他和亚利桑那同一时间"}),
  B("09:35-10:35","play","Toadstool Hoodoos：红蘑菇为主，绕到山北面白蘑菇看时间",{poi:"toadstool",n:"平路、免费、轿车可到；1 h 够看红区 + 白区快走一圈；开 AllTrails 跟路线"}),
  B("10:35-10:55","drive","回程 US-89 南 → Wahweap Overlook",{leg:["toadstool_wahweap"],n:"Lone Rock Beach 顺路 +20 min（GCNRA $30/车，年票可用），时间够再去"}),
  B("10:55-11:05","play","Wahweap Overlook 看鲍威尔湖（免费，停车场旁即观景台）",{poi:"wahweap"}),
- B("11:05-11:15","drive","→ Glen Canyon Dam Overlook",{leg:["wahweap_glencanyondam"]}),
- B("11:15-11:25","play","Glen Canyon Dam Overlook（大坝 + 拱桥，走几十级台阶）",{poi:"glencanyondam"}),
- B("11:25-11:45","drive","→ Page 加满油 · 买路上午餐",{leg:["glencanyondam_page"]}),
+ B("11:05-11:15","drive","→ Glen Canyon Dam Overlook（有富余才停，大坝从 US-89 桥上也能看）",{leg:["wahweap_glencanyondam"]}),
+ B("11:15-11:25","play","（可选）Glen Canyon Dam Overlook（大坝 + 拱桥，走几十级台阶）",{poi:"glencanyondam",n:"拖了就跳过，直接去加油"}),
+ B("11:25-11:45","drive","→ Page 加满油 · 买路上午餐",{leg:["glencanyondam_page"],n:"硬规则：11:40 前必须离开 Page，否则环线 14:30 截止赶不上"}),
  B("11:45-14:00","drive","Page → AZ-98 → US-160 → Kayenta → US-163 → Monument Valley",{leg:["page_mv"],n:"125 mi · 2.25 h。环线最晚 14:30 进园！路上别耽搁；早上拖了就砍 Wahweap / 大坝"}),
- B("14:00-15:30","play","17 英里自驾环线：John Ford's Point、Artist's Point、Totem Pole",{poi:"mvview",n:"冬季 8:00–17:00，最晚 14:30 进；砾石路普通车可走，雪后泥泞另说；门票约 $20/车 4 人（纳瓦霍公园官网另写 $10/人 + $15/车，以现场为准），国家公园年票无效"}),
- B("15:30-16:15","log","入住 The View（16:00 可入住）· 咖啡",{poi:"mv"}),
+ B("14:00-15:30","play","17 英里自驾环线：John Ford's Point、Artist's Point、Totem Pole",{poi:"mvview",n:"冬季 8:00–17:00，最晚 14:30 进；门票 $10/人 + $15/车，现金备用，国家公园年票无效。环线是砂土搓板路：Avis 合同禁止非铺装路，崩石 / 爆胎自赔，只在干燥时走、≤15 mph，雨雪后放弃；不想担风险就在 The View 前台报纳瓦霍向导车进环线（约 $75–100/人），夜拍团可一起订"}),
+ B("15:30-16:15","log","入住 The View（16:00 可入住）· 咖啡",{poi:"mv",n:"Prestigia 订单，酒店确认号在 11/12 的邮件里，用户本人名字"}),
  B("16:15-17:30","play","游客中心观景台 / 房间阳台看日落，Mittens 剪影",{poi:"mvview",n:"日落约 17:15；日落后 15 min 天色最红"}),
  B("18:00-19:30","meal","晚餐（The View 或 Goulding's）",{poi:"mv"}),
- B("19:30-21:30","play","拍星空：阳台 / 酒店停车场朝东，猎户座 + 冬季银河升在 Mittens 上方",{poi:"mvview",n:"12/28 月亮 22:57 才升（亏凸月 71%），18:45 天全黑到 23:00 前没有月光，是全程最好的星空夜，天空 Bortle 2 级。银河核心（夏天那种）12 月看不到，太阳就在那个方向；能拍的是冬季银河（猎户臂）：19–22 点从东南（天狼星）经猎户座、双子、御夫座过头顶到西北仙后座，淡一条带，f/2.8、ISO 3200–6400、15–20 s 能拍出来，猎户座大星云、昴星团也能出。木星整晚很亮在东边。约 -8℃，三脚架、手套、暖宝宝、备用电池。酒店范围内随便拍；要进园区到 John Ford's Point 等机位，必须报纳瓦霍向导夜拍 / 观星团（The View 前台可订，约 $100+/人，提前订）"})],"纪念碑谷压缩到半天：14:00 到、环线、日落、星空、次日日出。住园内 The View：公园没有闸门只有收费亭，下班后住店客人随时能开到酒店；但环线和步道关门后不能自己进，日落 / 星空 / 日出都在酒店和游客中心观景台（本来就是最佳机位）。圣诞周 The View 常满房，先订，选朝 Mittens 的房");
+ B("19:30-21:30","play","拍星空：阳台 / 酒店停车场朝东，猎户座 + 冬季银河升在 Mittens 上方",{poi:"mvview",n:"12/28 月亮 22:57 才升（亏凸月 71%），18:45 天全黑到 23:00 前没有月光，是全程最好的星空夜，天空 Bortle 2 级。银河核心（夏天那种）12 月看不到，太阳就在那个方向；能拍的是冬季银河（猎户臂）：19–22 点从东南（天狼星）经猎户座、双子、御夫座过头顶到西北仙后座，淡一条带，f/2.8、ISO 3200–6400、15–20 s 能拍出来，猎户座大星云、昴星团也能出。木星整晚很亮在东边。约 -8℃，三脚架、手套、暖宝宝、备用电池，站 2 h 腿先冻，带块泡沫坐垫踩着。酒店范围内随便拍；要进园区到 John Ford's Point 等机位，必须报纳瓦霍向导夜拍 / 观星团（The View 前台可订，约 $100+/人，提前订）"})],"纪念碑谷压缩到半天：14:00 到、环线、日落、星空、次日日出。住园内 The View：公园没有闸门只有收费亭，下班后住店客人随时能开到酒店；但环线和步道关门后不能自己进，日落 / 星空 / 日出都在酒店和游客中心观景台（本来就是最佳机位）。圣诞周 The View 常满房，先订，选朝 Mittens 的房");
 const day_page_fly=(date,dow)=>D(date,dow,"Page","17:19",[
  B("10:00-10:45","drive","Page → US-89 北 → Toadstool Hoodoos 停车场",{leg:["page_toadstool"]}),
  B("10:45-12:30","play","Toadstool Hoodoos（来回 1.5 mi，平路）",{poi:"toadstool"}),
@@ -246,16 +246,15 @@ const day_page_fly=(date,dow)=>D(date,dow,"Page","17:19",[
  B("18:00-19:30","meal","晚餐",{poi:"page"})]);
 const day_to_farmington_orig=D("12/29","二","Farmington（Hampton Inn & Suites）","16:58",[
  B("07:15-07:50","play","（可选）阳台 / 观景台看日出，Mittens 剪影",{poi:"mvview",n:"日出约 7:33，看完回去接着睡"}),
- B("10:00-10:30","drive","退房 → US-163 北 → Forrest Gump Point",{leg:["mv_forrestgump"]}),
- B("10:30-10:50","play","Forrest Gump Point 标准机位（US-163 路中间拍，注意来车）",{poi:"forrestgump"}),
- B("10:50-11:50","drive","掉头 US-163 南 → 过 Monument Valley → Kayenta 加满油",{leg:["forrestgump_mv","mv_kayenta"]}),
- B("11:50-13:50","drive","Kayenta → US-160 东 → Teec Nos Pos → US-64 → Shiprock 远眺",{leg:["kayenta_farmington"],n:"128 mi；Four Corners 就在 Teec Nos Pos 路口（不去：$8/人、评价两极）；US-64 上 Shiprock 孤峰路肩停 10 min 拍照"}),
- B("13:50-14:00","play","Shiprock 孤峰远眺（US-64 路肩 / Indian Service Rte 13 口）",{poi:"shiprock"}),
- B("14:00-14:30","meal","Farmington 快午餐",{poi:"farmington"}),
- B("14:30-15:15","drive","Farmington → NM-371 南 → Bisti 停车场",{leg:["farmington_bisti"],n:"36 mi，最后 2 mi 砾石路，普通车可到"}),
- B("15:15-17:15","play","Bisti Badlands：Chocolate Hoodoos 为主，Cracked Eggs 看体力（来回 3 mi），看日落",{poi:"bisti",n:"无步道，提前下载 GPS 轨迹；日落 16:58；雨雪后泥路不可走"}),
- B("17:15-18:00","drive","回 Farmington",{leg:["bisti_farmington"]}),
- B("18:15-19:30","meal","晚餐 · 入住",{poi:"farmington"})],"不去 Four Corners，10:00 出发即可；天气是一票否决：下雨下雪就不去 Bisti，改 Farmington 休整");
+ B("09:00-09:30","drive","退房 → US-163 北 → Forrest Gump Point",{leg:["mv_forrestgump"],n:"今天 9:00 出发（例外日），不然 Bisti 要摸黑"}),
+ B("09:30-09:50","play","Forrest Gump Point 标准机位（US-163 路中间拍）",{poi:"forrestgump",n:"车速 65+，一人专门看来车"}),
+ B("09:50-10:50","drive","掉头 US-163 南 → 过 Monument Valley → Kayenta 加满油 + 买午餐",{leg:["forrestgump_mv","mv_kayenta"],n:"Kayenta 之后到 Farmington 128 mi 没有可靠加油；US-160 保留地开放牧场，牛马上路"}),
+ B("10:50-13:30","drive","Kayenta → US-160 东 → Teec Nos Pos → US-64 → Shiprock 远眺（路肩停 10 min）→ Farmington",{leg:["kayenta_farmington"],n:"128 mi · 2.5 h 含 Shiprock 停留；午餐车上吃；Four Corners 就在 Teec Nos Pos 路口（不去）"}),
+ B("13:30-14:35","drive","Farmington → NM-371 南 → Bisti 停车场",{leg:["farmington_bisti"],n:"36 mi，最后 2 mi 砾石路：Avis 禁非铺装路，干燥才走、≤15 mph，雨雪后泥路直接放弃"}),
+ B("14:35-16:40","play","Bisti Badlands：Chocolate Hoodoos（单程约 1 mi），看日落",{poi:"bisti",n:"无步道、几乎无信号：两部手机都下好 AllTrails / Gaia 轨迹，停车场打 GPS 点，头灯戴头上。Cracked Eggs（单程 1.5 mi）只在 15:30 前到停车场才考虑。日落 16:58；当地直升机救援一半出动在 Bisti，都是天黑后迷路受冻"}),
+ B("16:40-17:10","play","硬规则：16:40 掉头，17:28 民用暮光结束前回到车上",{poi:"bisti",n:"宁可少拍日落后的红光，别在荒野里摸黑找车"}),
+ B("17:10-18:10","drive","回 Farmington，入住 Hampton Inn & Suites（1500 Bloomfield Blvd）",{leg:["bisti_farmington"],n:"NM-371 36 mi 无路灯、鹿和牲畜上路，≤55 mph；出发前告诉 Hampton 前台预计回程时间；' + CK + '，Hilton 积分房"}),
+ B("18:30-19:45","meal","晚餐",{poi:"farmington"})],"全程开车最重的一天（约 5.5 h）：9:00 出发是硬要求。天气一票否决：下雨下雪就不去 Bisti，改 Farmington 休整。明早 US-550 出发前加满油");
 const day_to_farmington_fly=D("12/29","二","Farmington","16:58",[
  B("09:00-12:15","drive","Albuquerque → US-550（Cuba、Nageezi）→ Farmington",{leg:["oldtown_farmington"],n:"184 mi · 3 h"}),
  B("12:15-13:00","meal","Farmington 午餐 · 放行李",{poi:"farmington"}),
@@ -299,55 +298,55 @@ const day_caverns=D("1/2","六","Carlsbad","17:11",[
  B("16:00-17:30","rest","休整",{poi:"carlsbad"}),
  B("18:00-19:30","meal","晚餐",{poi:"carlsbad"})]);
 const day_to_elp=(car)=>D("1/3","日","— 飞离 ELP","17:14",[
- B("10:00-11:00","drive","Carlsbad → US-62/180 → Guadalupe Mtns Pine Springs",{leg:["comfort_guadalupe"]}),
- B("11:00-13:30","play","Guadalupe Mountains：Devil's Hall（往返 3.8 mi · 2.5 h，走干河床和巨石）或 Pinery Trail 短线",{poi:"guadalupe",n:"德州最高峰所在；$10/人；时间多也可走 McKittrick Canyon 4.8 mi。德州这块和 NM 一样用山地时间，没有时差"}),
+ B("10:00-11:00","drive","Carlsbad → US-62/180 → Guadalupe Mtns Pine Springs",{leg:["comfort_guadalupe"],n:"Carlsbad 出发前加满油：Whites City 之后 130 mi 无服务，到 El Paso 中途没有；前一晚看 weather.gov/maf 有无 Guadalupe Pass 高风警报（阵风 85 mph 常见），有就双手握盘放慢"}),
+ B("11:00-13:30","play","Guadalupe Mountains：Devil's Hall（往返 3.8 mi · 2.5 h，走干河床和巨石）或 Pinery Trail 短线",{poi:"guadalupe",n:"德州最高峰所在；$10/人，年票可用，步道口自助缴费只能刷卡；Pine Springs 游客中心 8:00–16:00 有饮水；节日周末 11:00 到停车场尚可。时间多也可走 McKittrick Canyon 4.8 mi。德州这块和 NM 一样用山地时间，没有时差"}),
  B("13:30-15:45","drive","Guadalupe → US-62/180 → El Paso Scenic Drive",{leg:["guadalupe_scenicdrive"],n:"110 mi · 2 h"}),
  B("15:45-16:15","play","Scenic Drive 观景台（Murchison Park）俯瞰 El Paso / Juárez 双城",{poi:"scenicdrive",n:"日落 17:14，想看夜景就吃完饭再上来一次"}),
- B("16:15-17:45","meal","El Paso 晚餐（Tex-Mex：L&J Café 1927 年老店 / Kiki's，周日营业先查）",{poi:"scenicdrive"}),
+ B("16:15-17:45","meal","El Paso 晚餐：Kiki's（周日开到 21:00）",{poi:"scenicdrive",n:"L&J Café 周日 9:00–17:00，这个点会被关门赶；想吃 L&J 就 16:00 前进店"}),
  B("17:45-18:15","drive","→ ELP 机场",{leg:["scenicdrive_elp"],n:"12 mi · 25 min"}),
  B("18:15-18:45","log","ELP 还车"+car,{poi:"elp",n:"Avis 预订写的还车时间 19:30，提前还不收费；ELP Avis 7:00–23:00"}),
  B("18:45-20:45","log","安检 · 候机 · 20:45 起飞",{poi:"elp",n:"已订 WN1902 ELP 20:45 → LAS 21:40，转 WN4436 LAS 22:45 → SFO 00:30（1/4）；Basic 票只含随身，托运 $45/件；落 SFO 不是 SJC，凌晨回家方式先想好"})],"最后一天不用赶：航班 20:45，Guadalupe 可以多走一段，El Paso 吃顿正经晚饭");
 
 /* ---- v3.4 城市版：12/30 ABQ、12/31 Santa Fe 跨年、1/1 White Sands、1/2 Carlsbad Caverns ---- */
 const day_to_abq=D("12/30","三","Hyatt Regency Tamaya（Santa Ana Pueblo）","17:04",[
- B("09:00-12:15","drive","Farmington → US-550（Nageezi、Cuba）→ Bernalillo → I-25 → Old Town",{leg:["farmington_oldtown"],n:"184 mi · 3.25 h；Cuba 加油、上厕所"}),
- B("12:15-13:15","meal","Old Town 午餐（Church Street Café / Duran Central Pharmacy）",{poi:"abqoldtown"}),
- B("13:15-14:30","play","Old Town：San Felipe de Neri 教堂（1793）、广场、工艺品店、Breaking Bad 周边店",{poi:"abqoldtown",n:"印第安首饰比 Santa Fe 便宜，想买在这里买"}),
- B("14:30-15:05","drive","Old Town → I-40 东 → Tramway Blvd → Sandia Peak Tramway",{leg:["oldtown_sandiatram"],n:"16 mi · 30 min"}),
- B("15:05-17:20","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"12/30 开到 20:00；往返约 $35/人；山顶约 -10 °C 要全副保暖；大风停运；日落 17:04，看完下山排队 20–30 min"}),
- B("17:20-17:55","drive","缆车 → I-40 西 → ABQ BioPark 植物园",{leg:["sandiatram_biopark"],n:"17 mi · 35 min"}),
- B("17:55-19:15","play","River of Lights 灯展（12/30 是本季最后一晚）",{poi:"biopark",n:"17:00–22:00；分时段票，River of Lights 官网提前买；800 多组灯雕，走一圈 1–1.5 h。不想去就缆车后直接去 Tamaya（35 min），19:00 前能吃上饭"}),
- B("19:15-19:50","drive","BioPark → I-25 北 → US-550 西 → Tamaya",{leg:["biopark_tamaya"],n:"25 mi · 35 min"}),
- B("19:50-20:15","log","入住 Hyatt Regency Tamaya（Trip.com 已订，预付；到店付 resort fee $42.88）",{poi:"tamaya",n:"Rio Grande 边的普韦布洛风格度假村，16:00 后入住；早餐不含（自助 $20/人），明早可不在酒店吃"}),
- B("20:15-21:30","meal","晚餐（度假村内 Corn Maiden 牛排 / Santa Ana Café，提前查几点关）",{poi:"tamaya",n:"度假村离 Bernalillo 镇 15 min，外面选择少，建议订酒店餐厅"})],"城市日：Hampton 9:00 退房。缆车看天气，大风停运就改 Petroglyph 国家保护区 Boca Negra 岩画（1 h）。今晚住在 ABQ 和 Santa Fe 中间，River of Lights 看完 35 min 就到酒店");
+ B("09:00-12:30","drive","Farmington → US-550（Bloomfield、Nageezi、Cuba）→ Bernalillo → I-25 → Old Town",{leg:["farmington_oldtown"],n:"184 mi · 3.5 h 含 Cuba 停一次。US-550 无中央隔离、限速 70、本地人叫 killing zone：Farmington 出发前加满（Cuba 是 120 mi 内唯一服务点），早上 Cuba 一带 2,100 m 路面可能结霜，不超车，Nageezi–Cuba 无信号"}),
+ B("12:30-13:20","meal","Old Town 午餐（Church Street Café / Duran Central Pharmacy）",{poi:"abqoldtown"}),
+ B("13:20-14:50","play","Old Town：San Felipe de Neri 教堂（1793）、广场、工艺品店、Breaking Bad 周边店",{poi:"abqoldtown",n:"印第安首饰比 Santa Fe 便宜，想买在这里买"}),
+ B("14:50-15:25","drive","Old Town → I-40 东 → Tramway Blvd → Sandia Peak Tramway",{leg:["oldtown_sandiatram"],n:"16 mi · 30 min"}),
+ B("15:25-17:50","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"票网上提前买（会售罄，另收 $3.75 场地费/票），12/30 开到 20:00；山顶 TEN 3 餐厅 12/29–30 关门，带零食热水；山顶约 −10 °C 大风，15 min 从 1,500 m 升到 3,163 m 可能头晕，多喝水不空腹；日落 17:04，下山排队 20–30 min；大风停运（12/22 就停了一天）→ 改 Petroglyph Boca Negra 岩画 1 h"}),
+ B("17:50-18:30","drive","缆车 → I-25 北 → US-550 西 → Tamaya",{leg:["sandiatram_tamaya"],n:"19 mi · 35 min，天黑开"}),
+ B("18:30-19:00","log","入住 Hyatt Regency Tamaya（Trip.com 已订预付；到店付 resort fee $42.88）",{poi:"tamaya",n:"' + CK + '；Rio Grande 边的普韦布洛风格度假村，16:00 后入住；不含早餐"}),
+ B("19:00-20:30","meal","晚餐：Corn Maiden（度假村内牛排，周三–日 17:30–21:00，OpenTable 订 19:00）",{poi:"tamaya",n:"Santa Ana Café 冬季不开；度假村离 Bernalillo 镇 15 min，外面选择少，不订就没饭吃"})],"城市日：Hampton 9:00 退房。想看 River of Lights（ABQ BioPark 灯展，本季到 1/3，12/31、1/1 不开，17–22 点，分时段票 $21 网上买）：买 17:00 档，缆车后去 BioPark（17 mi）18:25–19:40，再 25 mi 到 Tamaya 20:25，Corn Maiden 要订 20:30 最晚一桌，21:00 关门，很紧，默认不去");
 const day_to_santafe=D("12/31","四","The Mystic Santa Fe","17:00",[
+ B("09:10-09:55","meal","早餐：Tamaya 自助 $20/人，或 Bernalillo 镇上快餐 / 出发前买了带着",{poi:"tamaya",n:"订单不含早餐，下一顿要到 12:45"}),
  B("10:00-10:55","drive","Tamaya → US-550 → I-25 北 → Cerrillos Rd → Meow Wolf",{leg:["tamaya_meowwolf"],n:"47 mi · 50 min；Meow Wolf 就在进城的路边，顺路先去"}),
- B("10:55-12:30","play","Meow Wolf · House of Eternal Return（沉浸式艺术迷宫，一栋房子里钻冰箱、爬壁炉）",{poi:"meowwolf",n:"12/31 开 10:00–17:00；约 $50/人，提前买分时段票；不感兴趣就直接进老城"}),
+ B("10:55-12:30","play","Meow Wolf · House of Eternal Return（沉浸式艺术迷宫，一栋房子里钻冰箱、爬壁炉）",{poi:"meowwolf",n:"12/31 开 10:00–17:00；分时段票 $33 起，订 11:00 档；不感兴趣就直接进老城"}),
  B("12:30-12:45","drive","Meow Wolf → 老城",{leg:["meowwolf_santafe"],n:"车停 Water St / Sandoval 停车楼，下午全程步行"}),
  B("12:45-13:30","meal","Santa Fe 午餐（Tia Sophia's / Plaza Café，The Shed 要排队）",{poi:"santafe"}),
- B("13:30-14:45","play","Georgia O'Keeffe 博物馆",{poi:"okeeffe",n:"12/31 只开到 15:00，提前网上买票（约 $22）；不感兴趣就换 Palace of the Governors / 新墨西哥历史博物馆"}),
+ B("13:30-14:45","play","Georgia O'Keeffe 博物馆",{poi:"okeeffe",n:"12/31 往年只开到 15:00，票页看当天时间；网上买 13:30 档（$24）；不感兴趣就换 Palace of the Governors / 新墨西哥历史博物馆"}),
  B("14:45-16:00","play","Plaza → Palace of the Governors 门廊原住民首饰摊 → St. Francis 大教堂 → Loretto Chapel 螺旋楼梯 → San Miguel Mission",{poi:"loretto",n:"Loretto $5；全程步行约 1.5 km"}),
  B("16:00-17:15","play","Canyon Road 画廊街，日落后看 farolito 灯",{poi:"canyonroad",n:"日落 17:00；画廊多在 17:00 关门；也可换 Cross of the Martyrs 看日落俯瞰全城"}),
  B("17:15-17:30","drive","老城 → Cerrillos Rd → The Mystic",{leg:["santafe_mystic"],n:"3 mi · 10 min"}),
- B("17:30-18:00","log","入住 The Mystic（Trip.com 已订，到店付 $149.75，含明早早餐 7–10 点）",{poi:"mystic",n:"入住窗口只有 16:00–20:00，过点要提前打电话或自助取钥匙；Design King 房"}),
- B("18:00-18:15","drive","The Mystic → 老城（跨年晚餐）",{leg:["mystic_santafe"],n:"喝酒就打车，Uber 约 $12"}),
- B("18:15-19:45","meal","跨年晚餐",{poi:"santafe",n:"12/31 餐厅几乎全要订位，现在就订"}),
- B("20:00-22:00","play","New Year's Eve on the Plaza：免费，现场乐队、食物车、取暖站；午夜 Zia Rising 倒数 + 烟花",{poi:"santafe",n:"20:00 开始到 00:15 过；人多穿够；回酒店 10 min 车程，不熬夜就看完乐队回去"})],"跨年在 Santa Fe：酒店在 Cerrillos Rd 南边，去老城要开 10 min；Plaza 周边 12/31 晚上封路，车停 Water St / Sandoval 停车楼；晚餐要提前订");
+ B("17:30-18:00","log","入住 The Mystic（Trip.com 已订，到店付 $149.75，含明早早餐 7–10 点）",{poi:"mystic",n:"同行人办入住、带订房卡；入住窗口只有 16:00–20:00：12/30 先打 505-471-7663 问清自助取钥匙流程做兜底；Design King 房"}),
+ B("18:00-18:30","drive","The Mystic → 老城（跨年晚餐）",{leg:["mystic_santafe"],n:"Plaza 四周 12/31 早 7:00 起封路，Water St / Sandoval 停车楼 18:00 后可能满，留 30 min；司机不喝酒就开车，喝就打车（Uber 约 $12，散场溢价 + 等 20 min）"}),
+ B("18:30-19:45","meal","跨年晚餐（选 Plaza 步行可达的，现在就订）",{poi:"santafe"}),
+ B("20:00-22:00","play","New Year's Eve on the Plaza：免费，现场乐队、食物车、取暖站；午夜 Zia Rising 倒数 + 烟花",{poi:"santafe",n:"20:00 开始，23:45 倒数，午夜 Zia 升起 + La Fonda 楼顶烟花；禁酒；有 piñon 篝火取暖点和热可可。海拔 2,100 m + 严寒 + 酒精叠加，多喝水；建议 22:00 回酒店暖和、23:30 再来倒数，或看完乐队就回；想打车 23:30 前叫"})],"跨年在 Santa Fe：酒店在 Cerrillos Rd 南边，去老城要开 10 min；Plaza 周边 12/31 晚上封路，车停 Water St / Sandoval 停车楼；晚餐要提前订");
 const day_santafe_to_alamogordo=D("1/1","五","Home2 Suites Alamogordo","17:09",[
- B("10:00-13:45","drive","The Mystic → I-25 → US-285 南 → Vaughn → US-54 → Carrizozo → Alamogordo",{leg:["mystic_alamogordo"],n:"约 215–235 mi · 3.75 h；酒店早餐 7–10 点吃饱再走；Vaughn / Carrizozo 几乎没有像样的午餐，出发前买好；Alamogordo 不进城直接去白沙"}),
- B("13:45-14:05","drive","→ White Sands 入口（US-70 西）",{leg:["alamogordo_whitesands"]}),
- B("14:05-17:50","play","White Sands：Dune Life Nature Trail → Interdune Boardwalk → Dunes Drive 尽头爬沙丘、滑沙、看日落",{poi:"whitesands",n:"日落 17:09，日落后约 1 h 关门（18:00 前出）；元旦开园，游客中心可能关；$25/车；滑沙板游客中心有卖/租；前一天查 nps.gov/whsa 有无导弹试验封路"}),
- B("17:50-18:15","drive","回 Alamogordo，入住 Home2 Suites",{leg:["whitesands_home2"],n:"Hilton 已订 $160.22；含早餐"}),
- B("18:30-20:00","meal","元旦晚餐",{poi:"home2"})],"元旦：昨晚熬夜的话晚点出发也行，白沙 15:30 前到就够看日落");
+ B("10:00-14:15","drive","The Mystic → I-25 → US-285 南 → Clines Corners → Vaughn → US-54 → Carrizozo → Alamogordo",{leg:["mystic_alamogordo"],n:"232 mi · 4 h 含一次停留。出发前 Cerrillos Rd 加满油，Clines Corners 旅行中心（365 天开）再补，之后别指望 Vaughn / Corona（元旦加油站可能关）；午餐出发前买好；信号断断续续。前一晚看 nmroads.com：US-285 或 US-54 封闭 / Severe → 改 I-25 → Socorro → US-380 → Carrizozo。跨年后司机至少睡 6 h，这段直路最容易犯困；Alamogordo 不进城直接去白沙"}),
+ B("14:15-14:40","drive","→ White Sands 入口（US-70 西）",{leg:["home2_whitesands"]}),
+ B("14:40-17:50","play","White Sands：Dune Life Nature Trail → Interdune Boardwalk → Dunes Drive 尽头爬沙丘、滑沙、看日落",{poi:"whitesands",n:"日落 17:09，Dunes Drive 1 月 7:00–18:00（18:00 前出）；元旦开园，年票可用（$25/车）；游客中心元旦不一定开，滑沙板前一天在 Alamogordo Walmart 买；12/31 再刷 nps.gov/whsa/planyourvisit/park-closures.htm 看导弹试验封路（US-70 封路电话 575-678-1178）"}),
+ B("17:50-18:15","drive","回 Alamogordo，入住 Home2 Suites",{leg:["whitesands_home2"],n:"同行人办入住、带订房卡；Hilton 已订 $160.22；含早餐"}),
+ B("18:30-20:00","meal","元旦晚餐",{poi:"home2"})],"元旦：昨晚熬夜的话晚点出发也行，白沙 15:30 前到就够看日落；明早 US-82 看路况决定走不走 Cloudcroft");
 const day_alamogordo_caverns=D("1/2","六","Comfort Suites Carlsbad","17:03",[
- B("09:00-09:35","drive","Alamogordo → US-82 上山 → Cloudcroft",{leg:["home2_cloudcroft"],n:"雪天改 US-70 经 Roswell 直接去 Carlsbad（205 mi · 3.5 h），洞穴改 1/3 早上"}),
- B("09:35-10:00","play","Cloudcroft 路过停 25 min（山顶小镇，海拔 2,600 m）",{poi:"cloudcroft"}),
- B("10:00-12:00","drive","Cloudcroft → US-82 → Artesia",{leg:["cloudcroft_artesia"]}),
- B("12:00-12:30","meal","Artesia 快午餐（或车上吃）",{poi:"artesia"}),
- B("12:30-13:45","drive","Artesia → US-285 → Carlsbad → NM-7 → 洞穴游客中心",{leg:["artesia_carlsbad","carlsbad_caverns"],n:"先不去酒店"}),
- B("13:45-16:30","play","Carlsbad Caverns：Natural Entrance 走下去 → Big Room（约 2.5–3 h）",{poi:"caverns",n:"预约 13:30–14:00 的 timed entry（Recreation.gov，$1）+ 门票 $15/人；冬季自然入口最晚 14:30 进，赶不上就电梯（15:30 前）只看 Big Room 1.5 h；洞内 17:00 前出"}),
- B("16:30-17:15","drive","回 Carlsbad，入住 Comfort Suites（Booking 已订 $150.72，含早餐）",{leg:["caverns_comfort"]}),
- B("18:00-19:30","meal","晚餐",{poi:"comfortcarlsbad"})],"Carlsbad 只住一晚：9:00 出发才赶得上自然入口；timed entry 淡季也会卖光，一开放就订");
+ B("09:00-09:35","drive","Alamogordo → US-82 上山 → Cloudcroft（16 mi 爬升 1,300 m，有隧道）",{leg:["home2_cloudcroft"],n:"硬规则：7:00 看 nmroads.com，US-82 Alamogordo–Cloudcroft 不是 Fair（Difficult / Severe / chains）→ 不走，直接 US-70 经 Roswell 到 Carlsbad（205 mi · 3.5 h），13:15 的洞穴照样赶得上。租车不能装链。Cloudcroft–Mayhill 段鹿、麋鹿碰撞高发"}),
+ B("09:35-09:45","play","Cloudcroft 路过停 10 min（山顶小镇，海拔 2,600 m）",{poi:"cloudcroft",n:"别超过 10 min，洞穴那头时间紧"}),
+ B("09:45-11:45","drive","Cloudcroft → US-82 下山 → Artesia",{leg:["cloudcroft_artesia"],n:"东坡下山限速以下"}),
+ B("11:45-12:00","meal","Artesia 买午餐车上吃",{poi:"artesia"}),
+ B("12:00-13:15","drive","Artesia → US-285 → Carlsbad → NM-7 → 洞穴游客中心",{leg:["artesia_carlsbad","carlsbad_caverns"],n:"先不去酒店"}),
+ B("13:15-13:45","log","游客中心：核验 timed entry（13:15 档）· 买门票 $15/人（年票免）· ranger 简报 · 走到自然入口",{poi:"caverns",n:"Recreation.gov 订 1/2 13:15 档（最后一档，上午档已售罄；12:30 更保险）；最后售票 14:15；步行和电梯进洞都是 14:30 截止"}),
+ B("13:45-16:30","play","Carlsbad Caverns：Natural Entrance 走下去 → Big Room（约 2.5–3 h）",{poi:"caverns",n:"步行下洞 14:30 前必须开始；步行出洞 14:30 前开始，之后只能坐电梯，最后电梯 16:45；洞内恒温 13 °C 湿滑，抓地鞋"}),
+ B("16:30-17:15","drive","回 Carlsbad，入住 Comfort Suites（Booking 已订 $150.72，含早餐）",{leg:["caverns_comfort"],n:"同行人办入住、带订房卡"}),
+ B("18:00-19:30","meal","晚餐",{poi:"comfortcarlsbad",n:"20:45 回程航班（1/3 WN1902）开放值机，两人手机设闹钟，到点值机"})],"Carlsbad 只住一晚：9:00 出发才赶得上自然入口；timed entry 一开放就订；明早 Carlsbad 出发前加满油");
 
 /* ---- 变体 A：Subway Cave（12/25 住 Sedona，12/26 早起爬完再去大峡谷） ---- */
 const day_to_sedona=D("12/25","五","Sedona","17:25",[
@@ -386,7 +385,7 @@ const day_to_carlsbad_caverns=D("1/2","六","Carlsbad","17:11",[
  B("18:00-19:30","meal","晚餐",{poi:"carlsbad"})],"方案 B 后移一天，Carlsbad 只住一晚：洞穴改到今天下午进；timed entry 淡季也会卖光，一开放订就订");
 const PLANS={
  orig:{name:"现方案",days:[
-   day_phx_arrive(""),day_phx_xmas,day_to_gc("12/26","六"),day_gc_to_page("12/27","日"),day_mv,
+   day_phx_arrive(""),day_phx_xmas,day_to_gc("12/26","六","AZ-64 Williams → Tusayan 一带麋鹿多，17:30 日落后回 Tusayan 限速以下、远光、副驾盯路肩；Flagstaff Walmart 买刮冰铲 + 冬季玻璃水 + 保温毯"),day_gc_to_page("12/27","日"),day_mv,
    day_to_farmington_orig,day_to_abq,day_to_santafe,day_santafe_to_alamogordo,day_alamogordo_caverns,day_to_elp("")]},
  sedona:{name:"A：+ Subway Cave（Sedona）",days:[
    day_phx_arrive(""),day_to_sedona,day_subway,day_gc_to_page("12/27","日"),day_mv,
@@ -452,7 +451,7 @@ const GEAR=[
  {d:"12/26 六",where:"大峡谷南缘（2,100 m）",t:"6 / −5 °C 晴",wear:"羽绒服 + 抓绒 + 帽子手套；日落时体感 −5 °C 以下，脖套。",ice:"maybe",note:"Rim Trail 是铺装路，背阴处有冰；Hermit Rd 观景点台阶结冰，走路小心。"},
  {d:"12/27 日",where:"大峡谷 → Page",t:"6 / −6 °C 晴",wear:"上午同 12/26；下午 Page 稍暖（7 °C）。",ice:"yes",note:"Bright Angel 步道口到第一个隧道那段朝北，12 月常年压实的雪变冰，NPS 明确建议带 over-the-shoe 冰爪 + 登山杖。只走这一段也穿上，10 分钟就值。"},
  {d:"12/28 一",where:"Toadstool → Monument Valley",t:"2 / −7 °C 晴",wear:"白天羽绒服就够；<b>拍星空 19:30–21:30 约 −5 °C、有风体感 −10 °C</b>：羽绒 + 抓绒 + 保暖裤或加绒裤 + 厚袜 + 厚手套 + 暖宝宝 + 保温杯热水。",ice:"no",note:"Toadstool 和 17 英里环线都是干土路，用不上冰爪；相机电池低温掉电快，备 2 块放内兜。"},
- {d:"12/29 二",where:"Farmington / Bisti",t:"7 / −6 °C 晴",wear:"羽绒服 + 帽子手套；Bisti 日落后迅速到 0 °C 以下，走回停车场 45 min 要有头灯。",ice:"no",note:"Bisti 无雪，雨雪后是泥；预报全程干燥。"},
+ {d:"12/29 二",where:"Farmington / Bisti",t:"7 / −6 °C 晴",wear:"羽绒服 + 帽子手套；Bisti 日落后迅速到 0 °C 以下，走回停车场 45 min 要有头灯。",ice:"no",note:"Bisti 无雪，雨雪后是泥；预报全程干燥。硬规则 16:40 掉头，头灯戴头上。"},
  {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"山下秋装；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。River of Lights 露天走 1.5 h，约 −2 °C。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
  {d:"12/31 四",where:"Santa Fe（2,100 m）",t:"6 / −8 °C 估",wear:"白天羽绒服 + 帽子手套，走路多鞋要舒服；<b>Plaza 跨年 20:00–00:15 约 −5 至 −8 °C</b>：全套保暖 + 暖宝宝 + 厚袜，站着不动比爬山冷得多。",ice:"maybe",note:"12/22–23 Santa Fe 有雪，人行道背阴处可能留冰，老城石板路滑；冰爪放包里备用。"},
  {d:"1/1 五",where:"White Sands",t:"12 / −5 °C 晴 估",wear:"下午沙丘晒、风大：薄羽绒 / 抓绒 + 防风壳 + <b>墨镜必备</b>（白沙反光刺眼）+ 防晒；日落后 15 min 掉到 5 °C 以下。鞋会进沙，准备可倒沙的鞋或凉拖换。",ice:"no",note:"沙丘不结冰；带滑沙板（游客中心买 / 租）。"},
@@ -474,12 +473,14 @@ const PACK=[
  ["水 4 L 装车上、小零食","Vaughn、Carrizozo、Cameron 一带吃的少，干燥脱水比冷更先找上门。"],
  ["离线地图（Google 离线 + Gaia/AllTrails 轨迹：Bisti、Devil's Hall）","Bisti、纪念碑谷、White Sands 内部信号弱或没有。"],
  ["证件：驾照 + 订房人本人和订房的卡","除 The View 外所有酒店在同行人名下，入住要本人到场出示卡。"],
- ["小东西：滑沙板（白沙买 / 租）、现金 $40（纪念碑谷门票、小费）、充电宝、车充","纪念碑谷门票只收现场支付，部分收费亭不收卡。"]
+ ["车内应急包：刮冰铲 + 冬季玻璃水、2 条应急保温毯、补胎液 + 12 V 打气泵、纸质地图（Benchmark / AAA）、可选便携启动电源","Phoenix 取的租车大概率没有刮冰铲，12/26 Flagstaff Walmart 一次买齐；US-285 / US-550 / US-62 任何一段抛锚都是 −5 °C 以下等 1–2 h 救援；Avis 禁非铺装路，土路崩石爆胎自赔，补胎液是最便宜的保险。油表硬规则：保留地和 NM 乡间路低于一半就加。iPhone 14+ 提前看一遍卫星 SOS 演示"],
+ ["泡沫坐垫 1 块","纪念碑谷拍星空站 2 h 踩着隔冷。"],
+ ["小东西：滑沙板（1/1 前一天 Alamogordo Walmart 买，白沙游客中心元旦不一定开）、现金 $80（纪念碑谷门票 $35、Horseshoe Bend $10 节假日只收现金、小费）、充电宝、车充","纪念碑谷门票只收现场支付，部分收费亭不收卡。"]
 ];
 function renderGear(){
   const body=document.getElementById("gearBody");
   const cls={yes:"yes",maybe:"maybe",no:"no"},txt={yes:"要穿",maybe:"带着备用",no:"用不上"};
-  body.innerHTML=`<div class="meta">结论：<b>带一副轻便冰爪（每人一副），不用登山冰爪。</b>真正要穿的只有 12/27 大峡谷 Bright Angel 步道口那段结冰路；Sandia 山顶和 Santa Fe 雪后人行道备用。其余步道都是干土、沙地或铺装路。<br>温度为 NWS 预报（2026-12-22 拉取，覆盖到 12/29），12/30 起是气候平均值，标「估」；出发前一天再看 weather.gov。全程预报干燥无雨雪，但夜间普遍 −5 至 −8 °C，高海拔点白天也在 0 °C 上下。</div>
+  body.innerHTML=`<div class="meta">结论：<b>带一副轻便冰爪（每人一副），不用登山冰爪。</b>每段路前一晚必看：az511.gov（AZ）、nmroads.com（NM，1-800-432-4269）、weather.gov/fgz · abq · epz · maf；1/2 早 7:00 US-82 不是 Fair 就走 US-70。真正要穿的只有 12/27 大峡谷 Bright Angel 步道口那段结冰路；Sandia 山顶和 Santa Fe 雪后人行道备用。其余步道都是干土、沙地或铺装路。<br>温度为 NWS 预报（2026-12-22 拉取，覆盖到 12/29），12/30 起是气候平均值，标「估」；出发前一天再看 weather.gov。全程预报干燥无雨雪，但夜间普遍 −5 至 −8 °C，高海拔点白天也在 0 °C 上下。</div>
   <h4>逐日穿什么</h4>
   <table><tr><th style="width:62px">日期</th><th style="width:150px">地点</th><th style="width:140px">气温 高 / 低</th><th>穿什么</th><th style="width:70px">冰爪</th><th>说明</th></tr>
   ${GEAR.map(g=>`<tr><td>${g.d}</td><td>${g.where}</td><td>${g.t}</td><td>${g.wear}</td><td class="${cls[g.ice]}">${txt[g.ice]}</td><td class="meta">${g.note}</td></tr>`).join("")}
