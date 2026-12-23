@@ -58,8 +58,14 @@ html,body{margin:0;height:100%;font-family:-apple-system,"PingFang SC","Noto San
 .axis .ticks span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--ink3)}
 .grid{position:absolute;inset:0;pointer-events:none}
 .grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-#cost{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
-#cost[hidden]{display:none}
+#cost,#gear{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#cost[hidden],#gear[hidden]{display:none}
+.cost-box .gear-wide{max-width:980px}
+.cost-box .yes{color:#c0392b;font-weight:600}
+.cost-box .maybe{color:#b9770e;font-weight:600}
+.cost-box .no{color:var(--ink3)}
+.cost-box ul{margin:4px 0 10px 18px;padding:0;font-size:12.5px;line-height:1.5}
+.cost-box h4{margin:12px 0 4px;font-size:13px}
 .cost-box{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:14px 18px 18px}
 .cost-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px}
 .cost-box .x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink2)}
@@ -96,13 +102,19 @@ html,body{margin:0;height:100%;font-family:-apple-system,"PingFang SC","Noto San
     <h1>美西南自驾 · 12/24 → 1/3</h1>
     <div class="seg" id="plans"></div>
     <div id="days"></div>
-    <div class="seg" style="margin-left:auto"><button id="guideBtn">攻略</button><button id="costBtn">费用</button><button id="themeBtn" title="切换深色/浅色">◐</button></div>
+    <div class="seg" style="margin-left:auto"><button id="guideBtn">攻略</button><button id="gearBtn">装备</button><button id="costBtn">费用</button><button id="themeBtn" title="切换深色/浅色">◐</button></div>
   </div>
   <div id="side"></div>
   <div id="map"></div>
   <div id="gantt"></div>
 </div>
 <div id="tip"></div>
+<div id="gear" hidden>
+  <div class="cost-box" style="max-width:980px">
+    <div class="cost-head"><b>穿衣 / 冰爪 / 打包清单</b><button id="gearClose" class="x" aria-label="关闭">×</button></div>
+    <div id="gearBody"></div>
+  </div>
+</div>
 <div id="cost" hidden>
   <div class="cost-box">
     <div class="cost-head"><b>租车 / 机票费用</b><button id="costClose" class="x" aria-label="关闭">×</button></div>
@@ -431,9 +443,57 @@ function renderCost(){
    `<div class="meta" style="margin-top:10px">说明：Avis 公开价和谷歌员工租车 portal 的企业价不同，portal 价以用户自己跑的报价为准。Enterprise / National 机场之间的 one-way 通常不收 drop charge，可作对照。</div>`;
 }
 document.getElementById("guideBtn").onclick=()=>open("guide.html","_blank");
+
+/* ===================== 数据：穿衣 / 冰爪（NWS 预报 2026-12-22 拉取；12/30 起为气候平均，标「估」） =====================
+ ice: "yes" 要穿冰爪 · "maybe" 带着看情况 · "no" 用不上 */
+const GEAR=[
+ {d:"12/24 四",where:"Scottsdale",t:"14 / 3 °C 晴",wear:"长袖 + 薄外套；晚上 7 点落地约 10 °C。",ice:"no",note:"全程最暖的两天，别把羽绒服压箱底，12/26 出发就要穿。"},
+ {d:"12/25 五",where:"Scottsdale",t:"18 / 4 °C 晴",wear:"同上；泳池 / 温泉带泳衣。",ice:"no",note:""},
+ {d:"12/26 六",where:"大峡谷南缘（2,100 m）",t:"6 / −5 °C 晴",wear:"羽绒服 + 抓绒 + 帽子手套；日落时体感 −5 °C 以下，脖套。",ice:"maybe",note:"Rim Trail 是铺装路，背阴处有冰；Hermit Rd 观景点台阶结冰，走路小心。"},
+ {d:"12/27 日",where:"大峡谷 → Page",t:"6 / −6 °C 晴",wear:"上午同 12/26；下午 Page 稍暖（7 °C）。",ice:"yes",note:"Bright Angel 步道口到第一个隧道那段朝北，12 月常年压实的雪变冰，NPS 明确建议带 over-the-shoe 冰爪 + 登山杖。只走这一段也穿上，10 分钟就值。"},
+ {d:"12/28 一",where:"Toadstool → Monument Valley",t:"2 / −7 °C 晴",wear:"白天羽绒服就够；<b>拍星空 19:30–21:30 约 −5 °C、有风体感 −10 °C</b>：羽绒 + 抓绒 + 保暖裤或加绒裤 + 厚袜 + 厚手套 + 暖宝宝 + 保温杯热水。",ice:"no",note:"Toadstool 和 17 英里环线都是干土路，用不上冰爪；相机电池低温掉电快，备 2 块放内兜。"},
+ {d:"12/29 二",where:"Farmington / Bisti",t:"7 / −6 °C 晴",wear:"羽绒服 + 帽子手套；Bisti 日落后迅速到 0 °C 以下，走回停车场 45 min 要有头灯。",ice:"no",note:"Bisti 无雪，雨雪后是泥；预报全程干燥。"},
+ {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"山下秋装；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。River of Lights 露天走 1.5 h，约 −2 °C。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
+ {d:"12/31 四",where:"Santa Fe（2,100 m）",t:"6 / −8 °C 估",wear:"白天羽绒服 + 帽子手套，走路多鞋要舒服；<b>Plaza 跨年 20:00–00:15 约 −5 至 −8 °C</b>：全套保暖 + 暖宝宝 + 厚袜，站着不动比爬山冷得多。",ice:"maybe",note:"12/22–23 Santa Fe 有雪，人行道背阴处可能留冰，老城石板路滑；冰爪放包里备用。"},
+ {d:"1/1 五",where:"White Sands",t:"12 / −5 °C 晴 估",wear:"下午沙丘晒、风大：薄羽绒 / 抓绒 + 防风壳 + <b>墨镜必备</b>（白沙反光刺眼）+ 防晒；日落后 15 min 掉到 5 °C 以下。鞋会进沙，准备可倒沙的鞋或凉拖换。",ice:"no",note:"沙丘不结冰；带滑沙板（游客中心买 / 租）。"},
+ {d:"1/2 六",where:"Cloudcroft（2,600 m）→ Carlsbad Caverns",t:"Cloudcroft 约 0 °C；Carlsbad 15 / −3 °C 估",wear:"Cloudcroft 停 25 min 穿羽绒；<b>洞内恒温 13 °C、湿度大</b>：抓绒或薄外套 + 抓地好的鞋（Natural Entrance 1.2 mi 下坡，湿滑）。",ice:"no",note:"Cloudcroft 有雪，但只在镇上走，不用冰爪。"},
+ {d:"1/3 日",where:"Guadalupe Mtns → El Paso",t:"Guadalupe 10 / −1 °C；El Paso 13 °C 估",wear:"Devil's Hall 干燥但<b>风极大</b>（常有 80 km/h 阵风）：防风壳 + 抓绒 + 帽子要系紧；El Paso 晚餐换回常服。",ice:"no",note:"Devil's Hall 走干河床巨石，要踝部支撑的鞋，用不上冰爪。"}
+];
+const PACK=[
+ ["冰爪 ×2（Kahtoola MICROspikes / EXOspikes 或 Yaktrax 都行，不是登山冰爪）","12/27 Bright Angel 必穿；12/30 Sandia、12/31 Santa Fe 备用。一副 200 g，放鞋盒里带。"],
+ ["登山杖 1–2 根（可选）","Bright Angel 结冰段、Devil's Hall 巨石段用得上；坐飞机托运或买可折叠的放登机箱。"],
+ ["鞋：防水中帮登山鞋 + 一双舒服的城市鞋","大峡谷、Sandia、Santa Fe 雪水；Devil's Hall 要踝部支撑。白沙另带可倒沙的鞋或凉拖。"],
+ ["三层穿法：美利奴 / 速干内衣 → 抓绒 → 羽绒服，外加一件防风壳","最冷场景（纪念碑谷星空、Sandia 山顶、Santa Fe 跨年）四层全上；Phoenix、白沙、洞内只穿一层。"],
+ ["保暖裤或加绒裤、厚袜 3 双","纪念碑谷星空和跨年夜站着不动，腿先冷。"],
+ ["帽子、脖套、手套两副（触屏薄手套 + 防风厚手套）","拍照要脱厚手套，薄手套留着操作相机。"],
+ ["暖宝宝 10 片以上","星空、Sandia、跨年、Bisti 日落；也可以贴在相机电池上。"],
+ ["墨镜、防晒霜、润唇膏、保湿","全程海拔高、紫外线强、极干燥；白沙反光比雪还刺眼。"],
+ ["头灯 ×2","纪念碑谷夜里走回酒店、Bisti 日落后回停车场、Devil's Hall 万一晚了。"],
+ ["保温杯 ×2","星空和缆车山顶热水续命；酒店早餐灌好。"],
+ ["相机：备用电池 ≥2、三脚架、快门线 / 手机 App、镜头布","低温掉电快，电池贴身放；星空参数见 12/28 备注。"],
+ ["水 4 L 装车上、小零食","Vaughn、Carrizozo、Cameron 一带吃的少，干燥脱水比冷更先找上门。"],
+ ["离线地图（Google 离线 + Gaia/AllTrails 轨迹：Bisti、Devil's Hall）","Bisti、纪念碑谷、White Sands 内部信号弱或没有。"],
+ ["证件：驾照 + 订房人本人和订房的卡","除 The View 外所有酒店在同行人名下，入住要本人到场出示卡。"],
+ ["小东西：滑沙板（白沙买 / 租）、现金 $40（纪念碑谷门票、小费）、充电宝、车充","纪念碑谷门票只收现场支付，部分收费亭不收卡。"]
+];
+function renderGear(){
+  const body=document.getElementById("gearBody");
+  const cls={yes:"yes",maybe:"maybe",no:"no"},txt={yes:"要穿",maybe:"带着备用",no:"用不上"};
+  body.innerHTML=`<div class="meta">结论：<b>带一副轻便冰爪（每人一副），不用登山冰爪。</b>真正要穿的只有 12/27 大峡谷 Bright Angel 步道口那段结冰路；Sandia 山顶和 Santa Fe 雪后人行道备用。其余步道都是干土、沙地或铺装路。<br>温度为 NWS 预报（2026-12-22 拉取，覆盖到 12/29），12/30 起是气候平均值，标「估」；出发前一天再看 weather.gov。全程预报干燥无雨雪，但夜间普遍 −5 至 −8 °C，高海拔点白天也在 0 °C 上下。</div>
+  <h4>逐日穿什么</h4>
+  <table><tr><th style="width:62px">日期</th><th style="width:150px">地点</th><th style="width:140px">气温 高 / 低</th><th>穿什么</th><th style="width:70px">冰爪</th><th>说明</th></tr>
+  ${GEAR.map(g=>`<tr><td>${g.d}</td><td>${g.where}</td><td>${g.t}</td><td>${g.wear}</td><td class="${cls[g.ice]}">${txt[g.ice]}</td><td class="meta">${g.note}</td></tr>`).join("")}
+  </table>
+  <h4>打包清单（两人）</h4>
+  <table><tr><th style="width:42%">带什么</th><th>为什么 / 哪天用</th></tr>${PACK.map(([a,b])=>`<tr><td>${a}</td><td class="meta">${b}</td></tr>`).join("")}</table>
+  <div class="meta">来源：NPS 大峡谷冬季徒步页（建议 over-the-shoe traction devices + 登山杖，Bright Angel 前几英里常年冰）；Sandia Peak 官网（山顶比市区低 8–17 °C，大风停运）；NWS api.weather.gov 点预报。</div>`;
+}
+document.getElementById("gearBtn").onclick=()=>{renderGear();document.getElementById("gear").hidden=false};
+document.getElementById("gearClose").onclick=()=>document.getElementById("gear").hidden=true;
+document.getElementById("gear").addEventListener("click",e=>{if(e.target.id==="gear")e.target.hidden=true});
 document.getElementById("costBtn").onclick=()=>{renderCost();document.getElementById("cost").hidden=false};
 document.getElementById("costClose").onclick=()=>document.getElementById("cost").hidden=true;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("cost").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("cost").hidden=true;document.getElementById("gear").hidden=true}});
 document.getElementById("cost").addEventListener("click",e=>{if(e.target.id==="cost")e.target.hidden=true});
 
 /* ===================== 工具 ===================== */
@@ -448,6 +508,7 @@ const dayDriveH=d=>d.blocks.filter(b=>b.type==="drive"||b.type==="dirt").reduce(
 
 /* ===================== 状态 ===================== */
 const q=new URLSearchParams(location.search);
+if(q.get("gear")){renderGear();document.getElementById("gear").hidden=false}
 let plan=q.get("plan")in PLANS?q.get("plan"):"orig";
 let dayIdx=q.has("day")?Number(q.get("day")):-1;   // -1 = 全程
 const tip=document.getElementById("tip");
