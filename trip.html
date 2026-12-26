@@ -313,8 +313,8 @@ const day_to_farmington_orig=D("12/29","二","Farmington（Hampton Inn & Suites�
  B("12:15-12:50","drive","Monument Valley → US-163 南 → Kayenta 加满油 + 午餐",{leg:["mv_kayenta"],n:"26 mi；Kayenta 之后到 Farmington 128 mi 没有可靠加油；US-160 保留地开放牧场，牛马上路"}),
  B("12:50-15:30","drive","Kayenta → US-160 东 → Teec Nos Pos → US-64 → Shiprock 远眺（路肩停 10 min）→ Farmington",{leg:["kayenta_farmington"],n:"128 mi · 2.5 h 含 Shiprock 停留；Four Corners 就在 Teec Nos Pos 路口（不去）"}),
  B("15:30-16:00","log","入住 Hampton Inn & Suites（1500 Bloomfield Blvd，US-64 东侧）",{poi:"farmington",n:"' + CK + '，Hilton 积分房；告诉前台明早 9:00 出发"}),
- B("16:00-17:15","rest","休整 · Animas River Trail / Berg Park 河边走走看日落",{poi:"farmington",n:"日落 16:58；今天不去 Bisti，挪到明早光线更好也不用摸黑"}),
- B("17:30-19:00","meal","晚餐",{poi:"farmington"})],"向导车 9:00 发车，12/28 必须打电话确认；Bisti 改到 12/30 早上。明早 US-550 不走了，改 NM-371 → I-40，Farmington 出发前加满油");
+ B("16:00-17:15","rest","休整 · Animas River Trail / Berg Park 河边走走看日落",{poi:"farmington",n:"日落 16:58；Bisti 不去了，Farmington 下午随意"}),
+ B("17:30-19:00","meal","晚餐",{poi:"farmington"})],"向导车 9:00 发车，12/28 必须打电话确认；Bisti 不去了。明早 US-550 去 ABQ，Farmington 出发前加满油");
 const day_to_farmington_fly=D("12/29","二","Farmington","16:58",[
  B("09:00-12:15","drive","Albuquerque → US-550（Cuba、Nageezi）→ Farmington",{leg:["oldtown_farmington"],n:"184 mi · 3 h"}),
  B("12:15-13:00","meal","Farmington 午餐 · 放行李",{poi:"farmington"}),
@@ -369,13 +369,14 @@ const day_to_elp=(car)=>D("1/3","日","— 飞离 ELP","17:14",[
 
 /* ---- v3.4 城市版：12/30 ABQ、12/31 Santa Fe 跨年、1/1 White Sands、1/2 Carlsbad Caverns ---- */
 const day_to_abq=D("12/30","三","Hyatt Regency Tamaya（Santa Ana Pueblo）","17:04",[
- B("09:00-10:00","drive","Hampton → NM-371 南 → Bisti 停车场",{leg:["hampton_bisti"],n:"42 mi；Farmington 出发前加满油、买好午餐；最后 2 mi 砾石路：Avis 禁非铺装路，干燥才走、≤15 mph，雨雪后泥路直接放弃"}),
- B("10:00-12:15","play","Bisti Badlands：Cracked Eggs（单程 1.5 mi）+ Chocolate Hoodoos，上午侧光",{poi:"bisti",n:"无步道、几乎无信号：两部手机都下好 AllTrails / Gaia 轨迹，停车场打 GPS 点；今天不赶日落，12:15 掉头即可；当地救援一半出动在 Bisti，别离开轨迹"}),
- B("12:15-15:35","drive","Bisti → NM-371 南 → Crownpoint → Thoreau 上 I-40 东 → Albuquerque → Tramway Blvd → Sandia Peak Tramway",{leg:["bisti_sandiatram"],n:"约 180 mi · 3.3 h，不回 Farmington；NM-371 Crownpoint 段保留地无服务，Thoreau / Grants（I-40 exit 85）加油、快餐 15 min；Old Town 今天不去了"}),
- B("15:35-17:50","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"票网上提前买（会售罄，另收 $3.75 场地费/票），12/30 开到 20:00；山顶 TEN 3 餐厅 12/29–30 关门，带零食热水；山顶约 −10 °C 大风，15 min 从 1,500 m 升到 3,163 m 可能头晕，多喝水不空腹；日落 17:04，下山排队 20–30 min；大风停运（12/22 就停了一天）→ 改去 Old Town 逛 + 早点到 Tamaya"}),
+ B("09:00-12:30","drive","Farmington → US-550（Bloomfield、Nageezi、Cuba）→ Bernalillo → I-25 → Old Town",{leg:["farmington_oldtown"],n:"184 mi · 3.5 h 含 Cuba 停一次。US-550 无中央隔离、限速 70、本地人叫 killing zone：Farmington 出发前加满（Cuba 是 120 mi 内唯一服务点），早上 Cuba 一带 2,100 m 路面可能结霜，不超车，Nageezi–Cuba 无信号"}),
+ B("12:30-13:20","meal","Old Town 午餐（Church Street Café / Duran Central Pharmacy）",{poi:"abqoldtown"}),
+ B("13:20-14:50","play","Old Town：San Felipe de Neri 教堂（1793）、广场、工艺品店、Breaking Bad 周边店",{poi:"abqoldtown",n:"印第安首饰比 Santa Fe 便宜，想买在这里买"}),
+ B("14:50-15:25","drive","Old Town → I-40 东 → Tramway Blvd → Sandia Peak Tramway",{leg:["oldtown_sandiatram"],n:"16 mi · 30 min"}),
+ B("15:25-17:50","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"票网上提前买（会售罄，另收 $3.75 场地费/票），12/30 开到 20:00；山顶 TEN 3 餐厅 12/29–30 关门，带零食热水；山顶约 −10 °C 大风，15 min 从 1,500 m 升到 3,163 m 可能头晕，多喝水不空腹；日落 17:04，下山排队 20–30 min；大风停运（12/22 就停了一天）→ 改 Petroglyph Boca Negra 岩画 1 h"}),
  B("17:50-18:30","drive","缆车 → I-25 北 → US-550 西 → Tamaya",{leg:["sandiatram_tamaya"],n:"19 mi · 35 min，天黑开"}),
- B("18:30-19:00","log","入住 Hyatt Regency Tamaya（Trip.com 已订预付；到店付 resort fee $42.88）",{poi:"tamaya",n:"' + CK + '；Rio Grande 边的普韦布洛风格度假村，16:00 后入住；不含早餐"}),
- B("19:00-20:30","meal","晚餐：Corn Maiden（度假村内牛排，周三–日 17:30–21:00，OpenTable 订 19:00）",{poi:"tamaya",n:"Santa Ana Café 冬季不开；度假村离 Bernalillo 镇 15 min，外面选择少，不订就没饭吃"})],"Bisti 上午 + 缆车日落：全天开车约 4.5 h。River of Lights（ABQ BioPark 灯展，本季到 1/3，12/31、1/1 不开，17–22 点，分时段票 $21）仍可选：买 17:00 档，缆车后去 BioPark 18:25–19:40，再到 Tamaya 20:25，Corn Maiden 要订 20:30，很紧，默认不去");
+ B("18:30-19:00","log","入住 Hyatt Regency Tamaya（Trip.com 已订预付；到店付 resort fee $42.88）",{poi:"tamaya",n:"同行人办入住、带订房卡；Rio Grande 边的普韦布洛风格度假村，16:00 后入住；不含早餐"}),
+ B("19:00-20:30","meal","晚餐：Corn Maiden（度假村内牛排，周三–日 17:30–21:00，OpenTable 订 19:00）",{poi:"tamaya",n:"Santa Ana Café 冬季不开；度假村离 Bernalillo 镇 15 min，外面选择少，不订就没饭吃"})],"城市日：Hampton 9:00 退房，不去 Bisti。想看 River of Lights（ABQ BioPark 灯展，本季到 1/3，12/31、1/1 不开，17–22 点，分时段票 $21 网上买）：买 17:00 档，缆车后去 BioPark（17 mi）18:25–19:40，再 25 mi 到 Tamaya 20:25，Corn Maiden 要订 20:30 最晚一桌，21:00 关门，很紧，默认不去");
 const day_to_santafe=D("12/31","四","The Mystic Santa Fe","17:00",[
  B("09:10-09:55","meal","早餐：Tamaya 自助 $20/人，或 Bernalillo 镇上快餐 / 出发前买了带着",{poi:"tamaya",n:"订单不含早餐，下一顿要到 12:45"}),
  B("10:00-10:55","drive","Tamaya → US-550 → I-25 北 → Cerrillos Rd → Meow Wolf",{leg:["tamaya_meowwolf"],n:"47 mi · 50 min；Meow Wolf 就在进城的路边，顺路先去"}),
@@ -510,8 +511,8 @@ const GEAR=[
  {d:"12/26 六",where:"大峡谷南缘（2,100 m）",t:"6 / −5 °C 晴",wear:"羽绒服 + 抓绒 + 帽子手套；日落时体感 −5 °C 以下，脖套。",ice:"maybe",note:"Rim Trail 是铺装路，背阴处有冰；Hermit Rd 观景点台阶结冰，走路小心。"},
  {d:"12/27 日",where:"大峡谷 → Page",t:"6 / −6 °C 晴",wear:"上午同 12/26；下午 Page 稍暖（7 °C）。",ice:"yes",note:"Bright Angel 步道口到第一个隧道那段朝北，12 月常年压实的雪变冰，NPS 明确建议带 over-the-shoe 冰爪 + 登山杖。只走这一段也穿上，10 分钟就值。"},
  {d:"12/28 一",where:"Toadstool → Monument Valley",t:"2 / −7 °C 晴",wear:"白天羽绒服就够；<b>拍星空 19:30–21:30 约 −5 °C、有风体感 −10 °C</b>：羽绒 + 抓绒 + 保暖裤或加绒裤 + 厚袜 + 厚手套 + 暖宝宝 + 保温杯热水。",ice:"no",note:"Toadstool 是干土路，用不上冰爪；相机电池低温掉电快，备 2 块放内兜。"},
- {d:"12/29 二",where:"Farmington / Bisti",t:"7 / −6 °C 晴",wear:"向导车早上 9:00 出发约 −5 °C，敞篷车风大：全套保暖 + 脖套 + 厚手套；下午 Farmington 7 °C 羽绒服即可。",ice:"no",note:"Bisti 挪到 12/30 上午 10:00–12:15，无雪，雨雪后是泥；预报全程干燥。"},
- {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"上午 Bisti 走 2 h：羽绒 + 帽子手套，登山鞋；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
+ {d:"12/29 二",where:"Farmington",t:"7 / −6 °C 晴",wear:"向导车早上 9:00 出发约 −5 °C，敞篷车风大：全套保暖 + 脖套 + 厚手套；下午 Farmington 7 °C 羽绒服即可。",ice:"no",note:"Bisti 不去了；Farmington 下午河边散步，羽绒服即可。"},
+ {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"山下秋装；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
  {d:"12/31 四",where:"Santa Fe（2,100 m）",t:"6 / −8 °C 估",wear:"白天羽绒服 + 帽子手套，走路多鞋要舒服；<b>Plaza 跨年 20:00–00:15 约 −5 至 −8 °C</b>：全套保暖 + 暖宝宝 + 厚袜，站着不动比爬山冷得多。",ice:"maybe",note:"12/22–23 Santa Fe 有雪，人行道背阴处可能留冰，老城石板路滑；冰爪放包里备用。"},
  {d:"1/1 五",where:"White Sands",t:"12 / −5 °C 晴 估",wear:"下午沙丘晒、风大：薄羽绒 / 抓绒 + 防风壳 + <b>墨镜必备</b>（白沙反光刺眼）+ 防晒；日落后 15 min 掉到 5 °C 以下。鞋会进沙，准备可倒沙的鞋或凉拖换。",ice:"no",note:"沙丘不结冰；带滑沙板（游客中心买 / 租）。"},
  {d:"1/2 六",where:"Cloudcroft（2,600 m）→ Carlsbad Caverns",t:"Cloudcroft 约 0 °C；Carlsbad 15 / −3 °C 估",wear:"Cloudcroft 停 25 min 穿羽绒；<b>洞内恒温 13 °C、湿度大</b>：抓绒或薄外套 + 抓地好的鞋（Natural Entrance 1.2 mi 下坡，湿滑）。",ice:"no",note:"Cloudcroft 有雪，但只在镇上走，不用冰爪。"},
