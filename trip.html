@@ -2,7 +2,10 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f3f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="美西南自驾">
 <title>美西南自驾 · 行程可视化</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -93,7 +96,64 @@ html,body{margin:0;height:100%;font-family:-apple-system,"PingFang SC","Noto San
 .leaflet-popup-content{margin:10px 12px;font-size:12.5px}
 .legend{background:#fff;color:#222;padding:6px 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:12px;line-height:1.7}
 .legtag{background:#fff;border:1px solid var(--drive);color:var(--drive);font-weight:bold;font-size:11px;padding:0 5px;border-radius:4px;white-space:nowrap}
-@media (max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:auto 42vh 1fr auto;grid-template-areas:"top" "map" "side" "gantt"}#side{border-right:0;border-top:1px solid var(--line)}#gantt{max-height:34vh}.grow{grid-template-columns:110px 1fr}.axis{grid-template-columns:110px 1fr}}
+/* ---- 平板 / 手机 ---- */
+@media (max-width:860px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto 40vh 1fr auto;grid-template-areas:"top" "map" "side" "gantt"}
+  #side{border-right:0;border-top:1px solid var(--line)}
+  #gantt{max-height:34vh}
+  .grow{grid-template-columns:110px 1fr}.axis{grid-template-columns:110px 1fr}
+}
+@media (max-width:600px){
+  html,body{font-size:14px;-webkit-text-size-adjust:100%}
+  #app{height:auto;min-height:100%;grid-template-rows:auto 42vh auto auto;grid-template-columns:minmax(0,1fr);overflow-x:hidden}
+  #top,#side,#map,#gantt{min-width:0;max-width:100vw}
+  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+  .cost-box{max-width:100vw;overflow-x:hidden}
+  .cost-box .meta,.cost-box td{overflow-wrap:anywhere}
+  #side .note,#side .sched span{overflow-wrap:anywhere}
+  /* 顶栏：标题一行，方案 / 日期条横向滑动，按钮更大好点 */
+  #top{position:sticky;top:0;z-index:1200;gap:8px;padding:8px 10px env(safe-area-inset-bottom)}
+  #top h1{font-size:15px;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #top>.seg:last-child{margin-left:0}
+  #plans{order:3;flex:1 1 100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #plans::-webkit-scrollbar{display:none}
+  #plans button{flex:none;padding:7px 11px;font-size:13px}
+  #days{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;gap:6px}
+  #days::-webkit-scrollbar{display:none}
+  #days button{flex:none;padding:7px 12px;font-size:13.5px;border-radius:16px}
+  .seg button{padding:7px 10px;font-size:13px}
+  /* 地图 */
+  #map{height:42vh;min-height:260px}
+  #map{--pic:24px}
+  .pic.big{width:min(300px,86vw)}
+  /* 侧栏 */
+  #side{padding:12px 14px 6px;overflow:visible}
+  #side h2{font-size:17px}
+  .kpi{gap:6px}.kpi div{padding:6px}.kpi b{font-size:15px}
+  .sched li{grid-template-columns:70px 10px 1fr;gap:6px;padding:8px 2px}
+  .sched .t{font-size:12.5px}
+  .sched .n{font-size:12.5px}
+  /* 时间轴：整体可横向滑动，保证 15 小时轴有足够宽度 */
+  #gantt{max-height:none;overflow-x:auto;overflow-y:visible;padding:6px 10px calc(10px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  #gantt h3{font-size:12px;gap:8px;position:sticky;left:0}
+  #gantt .axis,#gantt .grow{min-width:760px}
+  .grow{grid-template-columns:96px 1fr;height:26px}.axis{grid-template-columns:96px 1fr}
+  .grow .lab{font-size:11.5px}
+  .blk{height:20px;line-height:20px;font-size:10.5px}.grow .bar{height:20px}
+  /* 弹窗：全屏卡片，表格改为堆叠 */
+  #cost,#gear{padding:0;align-items:stretch}
+  .cost-box{max-width:none;max-height:none;height:100%;border:0;border-radius:0;padding:12px 14px calc(18px + env(safe-area-inset-bottom))}
+  .cost-head{position:sticky;top:-12px;background:var(--bg);padding:6px 0;z-index:2}
+  .cost-box .x{font-size:28px;padding:0 6px}
+  .cost-box table,.cost-box tbody,.cost-box tr,.cost-box td{display:block;width:100%}
+  .cost-box thead,.cost-box tr:first-child:has(th){display:none}
+  .cost-box tr{border-bottom:2px solid var(--line);padding:8px 0}
+  .cost-box td{border:0;padding:2px 0;font-size:13px}
+  .cost-box td[data-l]::before{content:attr(data-l) "：";color:var(--ink3);font-size:11.5px}
+  .cost-box td:first-child{font-weight:600;font-size:13.5px}
+  .cost-box td:first-child[data-l]::before{content:none}
+  #tip{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -225,17 +285,18 @@ const day_gc_to_page=(date,dow)=>D(date,dow,"Page（Comfort Inn & Suites）","17
 const day_mv=D("12/28","一","Monument Valley（The View Hotel）","17:15",[
  B("09:00-09:35","drive","Page → US-89 北 → 过州界 → Toadstool Hoodoos 停车场",{leg:["page_toadstool"],n:"29 mi；12 月犹他和亚利桑那同一时间"}),
  B("09:35-10:35","play","Toadstool Hoodoos：红蘑菇为主，绕到山北面白蘑菇看时间",{poi:"toadstool",n:"平路、免费、轿车可到；1 h 够看红区 + 白区快走一圈；开 AllTrails 跟路线"}),
- B("10:35-10:55","drive","回程 US-89 南 → Wahweap Overlook",{leg:["toadstool_wahweap"],n:"Lone Rock Beach 顺路 +20 min（GCNRA $30/车，年票可用），时间够再去"}),
- B("10:55-11:05","play","Wahweap Overlook 看鲍威尔湖（免费，停车场旁即观景台）",{poi:"wahweap"}),
- B("11:05-11:15","drive","→ Glen Canyon Dam Overlook（有富余才停，大坝从 US-89 桥上也能看）",{leg:["wahweap_glencanyondam"]}),
- B("11:15-11:25","play","（可选）Glen Canyon Dam Overlook（大坝 + 拱桥，走几十级台阶）",{poi:"glencanyondam",n:"拖了就跳过，直接去加油"}),
- B("11:25-11:45","drive","→ Page 加满油 · 买路上午餐",{leg:["glencanyondam_page"],n:"硬规则：11:40 前必须离开 Page，否则环线 14:30 截止赶不上"}),
- B("11:45-14:00","drive","Page → AZ-98 → US-160 → Kayenta → US-163 → Monument Valley",{leg:["page_mv"],n:"125 mi · 2.25 h。环线最晚 14:30 进园！路上别耽搁；早上拖了就砍 Wahweap / 大坝"}),
- B("14:00-15:30","play","17 英里自驾环线：John Ford's Point、Artist's Point、Totem Pole",{poi:"mvview",n:"冬季 8:00–17:00，最晚 14:30 进；门票 $10/人 + $15/车，现金备用，国家公园年票无效。环线是砂土搓板路：Avis 合同禁止非铺装路，崩石 / 爆胎自赔，只在干燥时走、≤15 mph，雨雪后放弃；不想担风险就在 The View 前台报纳瓦霍向导车进环线（约 $75–100/人），夜拍团可一起订"}),
- B("15:30-16:15","log","入住 The View（16:00 可入住）· 咖啡",{poi:"mv",n:"Prestigia 订单，酒店确认号在 11/12 的邮件里，用户本人名字"}),
- B("16:15-17:30","play","游客中心观景台 / 房间阳台看日落，Mittens 剪影",{poi:"mvview",n:"日落约 17:15；日落后 15 min 天色最红"}),
+ B("10:35-10:55","drive","回程 US-89 南 → Wahweap Overlook",{leg:["toadstool_wahweap"],n:"Lone Rock Beach 顺路 +20 min（GCNRA $30/车，年票可用），今天不赶，可以去"}),
+ B("10:55-11:15","play","Wahweap Overlook 看鲍威尔湖（免费，停车场旁即观景台）",{poi:"wahweap"}),
+ B("11:15-11:25","drive","→ Glen Canyon Dam Overlook",{leg:["wahweap_glencanyondam"]}),
+ B("11:25-11:40","play","Glen Canyon Dam Overlook（大坝 + 拱桥，走几十级台阶）",{poi:"glencanyondam"}),
+ B("11:40-12:00","drive","→ Page 加满油 · 买路上午餐",{leg:["glencanyondam_page"],n:"Page 之后到 Kayenta 98 mi 没有可靠加油"}),
+ B("12:00-14:15","drive","Page → AZ-98 → US-160 → Kayenta → US-163 → Monument Valley",{leg:["page_mv"],n:"125 mi · 2.25 h。17 英里环线目前官网写「仅对向导车开放」，自驾进不去，明早 9:00 已订向导车，所以今天没有 14:30 的压力，路上随便停"}),
+ B("14:15-14:45","log","收费亭：部落公园门票 $10/人 + $15/车（现金备用）",{poi:"mv",n:"明早的向导车要查门票：问清今天的票明天是否有效，不行就在 navajonationparks.org 提前买 12/29 的（网页写 sold out / first come 只针对自驾环线，不管它）"}),
+ B("14:45-16:00","play","游客中心观景台 · Wildcat Trail（绕 West Mitten 一圈 3.2 mi · 1.5 h，唯一可自己走的步道）或在酒店露台休整",{poi:"mvview",n:"步道随公园 17:00 关，到游客中心问一下是否开放；不想走就喝咖啡等日落。环线自驾现在封着，明早坐向导车进，Avis 土路风险也不用担了"}),
+ B("16:00-16:30","log","入住 The View（16:00 可入住）",{poi:"mv",n:"Prestigia 订单，酒店确认号在 11/12 的邮件里，用户本人名字。今天打 928-409-0088 给 Dineh Bekeyah 确认明早出席、留手机号；两人线上 waiver 先签"}),
+ B("16:30-17:30","play","游客中心观景台 / 房间阳台看日落，Mittens 剪影",{poi:"mvview",n:"日落约 17:15；日落后 15 min 天色最红"}),
  B("18:00-19:30","meal","晚餐（The View 或 Goulding's）",{poi:"mv"}),
- B("19:30-21:30","play","拍星空：阳台 / 酒店停车场朝东，猎户座 + 冬季银河升在 Mittens 上方",{poi:"mvview",n:"12/28 月亮 22:57 才升（亏凸月 71%），18:45 天全黑到 23:00 前没有月光，是全程最好的星空夜，天空 Bortle 2 级。银河核心（夏天那种）12 月看不到，太阳就在那个方向；能拍的是冬季银河（猎户臂）：19–22 点从东南（天狼星）经猎户座、双子、御夫座过头顶到西北仙后座，淡一条带，f/2.8、ISO 3200–6400、15–20 s 能拍出来，猎户座大星云、昴星团也能出。木星整晚很亮在东边。约 -8℃，三脚架、手套、暖宝宝、备用电池，站 2 h 腿先冻，带块泡沫坐垫踩着。酒店范围内随便拍；要进园区到 John Ford's Point 等机位，必须报纳瓦霍向导夜拍 / 观星团（The View 前台可订，约 $100+/人，提前订）"})],"纪念碑谷压缩到半天：14:00 到、环线、日落、星空、次日日出。住园内 The View：公园没有闸门只有收费亭，下班后住店客人随时能开到酒店；但环线和步道关门后不能自己进，日落 / 星空 / 日出都在酒店和游客中心观景台（本来就是最佳机位）。圣诞周 The View 常满房，先订，选朝 Mittens 的房");
+ B("19:30-21:30","play","拍星空：阳台 / 酒店停车场朝东，猎户座 + 冬季银河升在 Mittens 上方",{poi:"mvview",n:"12/28 月亮 22:57 才升（亏凸月 71%），18:45 天全黑到 23:00 前没有月光，是全程最好的星空夜，天空 Bortle 2 级。银河核心（夏天那种）12 月看不到，太阳就在那个方向；能拍的是冬季银河（猎户臂）：19–22 点从东南（天狼星）经猎户座、双子、御夫座过头顶到西北仙后座，淡一条带，f/2.8、ISO 3200–6400、15–20 s 能拍出来，猎户座大星云、昴星团也能出。木星整晚很亮在东边。约 -8℃，三脚架、手套、暖宝宝、备用电池，站 2 h 腿先冻，带块泡沫坐垫踩着。酒店范围内随便拍；明早 9:00 要出发，别熬太晚"})],"纪念碑谷：navajonationparks.org 目前写 17 英里环线只对向导车开放（10 月暴雨冲坏后一直没对自驾放开），所以今天只看日落和星空，环线明早坐向导车（Dineh Bekeyah Scenic 2.5 h，已订 9:00，The View 楼西侧台阶下 50 码集合）。住园内 The View：公园没有闸门只有收费亭，下班后住店客人随时能开到酒店；日落 / 星空 / 日出都在酒店和游客中心观景台");
 const day_page_fly=(date,dow)=>D(date,dow,"Page","17:19",[
  B("10:00-10:45","drive","Page → US-89 北 → Toadstool Hoodoos 停车场",{leg:["page_toadstool"]}),
  B("10:45-12:30","play","Toadstool Hoodoos（来回 1.5 mi，平路）",{poi:"toadstool"}),
@@ -245,16 +306,15 @@ const day_page_fly=(date,dow)=>D(date,dow,"Page","17:19",[
  B("16:00-17:30","rest","休整（可再去 Horseshoe Bend 日落）",{poi:"page"}),
  B("18:00-19:30","meal","晚餐",{poi:"page"})]);
 const day_to_farmington_orig=D("12/29","二","Farmington（Hampton Inn & Suites）","16:58",[
- B("07:15-07:50","play","（可选）阳台 / 观景台看日出，Mittens 剪影",{poi:"mvview",n:"日出约 7:33，看完回去接着睡"}),
- B("09:00-09:30","drive","退房 → US-163 北 → Forrest Gump Point",{leg:["mv_forrestgump"],n:"今天 9:00 出发（例外日），不然 Bisti 要摸黑"}),
- B("09:30-09:50","play","Forrest Gump Point 标准机位（US-163 路中间拍）",{poi:"forrestgump",n:"车速 65+，一人专门看来车"}),
- B("09:50-10:50","drive","掉头 US-163 南 → 过 Monument Valley → Kayenta 加满油 + 买午餐",{leg:["forrestgump_mv","mv_kayenta"],n:"Kayenta 之后到 Farmington 128 mi 没有可靠加油；US-160 保留地开放牧场，牛马上路"}),
- B("10:50-13:30","drive","Kayenta → US-160 东 → Teec Nos Pos → US-64 → Shiprock 远眺（路肩停 10 min）→ Farmington",{leg:["kayenta_farmington"],n:"128 mi · 2.5 h 含 Shiprock 停留；午餐车上吃；Four Corners 就在 Teec Nos Pos 路口（不去）"}),
- B("13:30-14:35","drive","Farmington → NM-371 南 → Bisti 停车场",{leg:["farmington_bisti"],n:"36 mi，最后 2 mi 砾石路：Avis 禁非铺装路，干燥才走、≤15 mph，雨雪后泥路直接放弃"}),
- B("14:35-16:40","play","Bisti Badlands：Chocolate Hoodoos（单程约 1 mi），看日落",{poi:"bisti",n:"无步道、几乎无信号：两部手机都下好 AllTrails / Gaia 轨迹，停车场打 GPS 点，头灯戴头上。Cracked Eggs（单程 1.5 mi）只在 15:30 前到停车场才考虑。日落 16:58；当地直升机救援一半出动在 Bisti，都是天黑后迷路受冻"}),
- B("16:40-17:10","play","硬规则：16:40 掉头，17:28 民用暮光结束前回到车上",{poi:"bisti",n:"宁可少拍日落后的红光，别在荒野里摸黑找车"}),
- B("17:10-18:10","drive","回 Farmington，入住 Hampton Inn & Suites（1500 Bloomfield Blvd）",{leg:["bisti_farmington"],n:"NM-371 36 mi 无路灯、鹿和牲畜上路，≤55 mph；出发前告诉 Hampton 前台预计回程时间；' + CK + '，Hilton 积分房"}),
- B("18:30-19:45","meal","晚餐",{poi:"farmington"})],"全程开车最重的一天（约 5.5 h）：9:00 出发是硬要求。天气一票否决：下雨下雪就不去 Bisti，改 Farmington 休整。明早 US-550 出发前加满油");
+ B("07:15-07:50","play","（可选）阳台 / 观景台看日出，Mittens 剪影",{poi:"mvview",n:"日出约 7:33，看完回去吃早饭"}),
+ B("08:15-08:45","log","退房 · 行李上车 · 走到集合点",{poi:"mv",n:"集合点：The View 主楼西侧台阶下 50 码的 loading area（GPS N36.981823 W-110.112931），不要在酒店里面等；提前 15 min 到，准点发车"}),
+ B("09:00-11:30","play","Dineh Bekeyah Tours · Scenic 2.5 h 向导车（已订，2 人，预订号在 12/25 邮件）",{poi:"mvview",n:"John Ford's Point、Artist's Point、Totem Pole 等主要机位 + 自驾进不去的 backcountry；敞篷 / 封闭 SUV，早上约 -5 °C 全套保暖；带部落公园门票（会查）、水、零食、帽子；禁无人机；全程跟着导游。联系 928-409-0088（Charlene）"}),
+ B("11:30-12:15","play","（可选）Forrest Gump Point 来回 40 min：US-163 北 16 mi，路中间拍标准机位",{poi:"forrestgump",n:"车速 65+，一人专门看来车；向导车已经看够就跳过，直接往 Kayenta"}),
+ B("12:15-12:50","drive","Monument Valley → US-163 南 → Kayenta 加满油 + 午餐",{leg:["mv_kayenta"],n:"26 mi；Kayenta 之后到 Farmington 128 mi 没有可靠加油；US-160 保留地开放牧场，牛马上路"}),
+ B("12:50-15:30","drive","Kayenta → US-160 东 → Teec Nos Pos → US-64 → Shiprock 远眺（路肩停 10 min）→ Farmington",{leg:["kayenta_farmington"],n:"128 mi · 2.5 h 含 Shiprock 停留；Four Corners 就在 Teec Nos Pos 路口（不去）"}),
+ B("15:30-16:00","log","入住 Hampton Inn & Suites（1500 Bloomfield Blvd，US-64 东侧）",{poi:"farmington",n:"' + CK + '，Hilton 积分房；告诉前台明早 9:00 出发"}),
+ B("16:00-17:15","rest","休整 · Animas River Trail / Berg Park 河边走走看日落",{poi:"farmington",n:"日落 16:58；今天不去 Bisti，挪到明早光线更好也不用摸黑"}),
+ B("17:30-19:00","meal","晚餐",{poi:"farmington"})],"向导车 9:00 发车，12/28 必须打电话确认；Bisti 改到 12/30 早上。明早 US-550 不走了，改 NM-371 → I-40，Farmington 出发前加满油");
 const day_to_farmington_fly=D("12/29","二","Farmington","16:58",[
  B("09:00-12:15","drive","Albuquerque → US-550（Cuba、Nageezi）→ Farmington",{leg:["oldtown_farmington"],n:"184 mi · 3 h"}),
  B("12:15-13:00","meal","Farmington 午餐 · 放行李",{poi:"farmington"}),
@@ -309,14 +369,13 @@ const day_to_elp=(car)=>D("1/3","日","— 飞离 ELP","17:14",[
 
 /* ---- v3.4 城市版：12/30 ABQ、12/31 Santa Fe 跨年、1/1 White Sands、1/2 Carlsbad Caverns ---- */
 const day_to_abq=D("12/30","三","Hyatt Regency Tamaya（Santa Ana Pueblo）","17:04",[
- B("09:00-12:30","drive","Farmington → US-550（Bloomfield、Nageezi、Cuba）→ Bernalillo → I-25 → Old Town",{leg:["farmington_oldtown"],n:"184 mi · 3.5 h 含 Cuba 停一次。US-550 无中央隔离、限速 70、本地人叫 killing zone：Farmington 出发前加满（Cuba 是 120 mi 内唯一服务点），早上 Cuba 一带 2,100 m 路面可能结霜，不超车，Nageezi–Cuba 无信号"}),
- B("12:30-13:20","meal","Old Town 午餐（Church Street Café / Duran Central Pharmacy）",{poi:"abqoldtown"}),
- B("13:20-14:50","play","Old Town：San Felipe de Neri 教堂（1793）、广场、工艺品店、Breaking Bad 周边店",{poi:"abqoldtown",n:"印第安首饰比 Santa Fe 便宜，想买在这里买"}),
- B("14:50-15:25","drive","Old Town → I-40 东 → Tramway Blvd → Sandia Peak Tramway",{leg:["oldtown_sandiatram"],n:"16 mi · 30 min"}),
- B("15:25-17:50","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"票网上提前买（会售罄，另收 $3.75 场地费/票），12/30 开到 20:00；山顶 TEN 3 餐厅 12/29–30 关门，带零食热水；山顶约 −10 °C 大风，15 min 从 1,500 m 升到 3,163 m 可能头晕，多喝水不空腹；日落 17:04，下山排队 20–30 min；大风停运（12/22 就停了一天）→ 改 Petroglyph Boca Negra 岩画 1 h"}),
+ B("09:00-10:00","drive","Hampton → NM-371 南 → Bisti 停车场",{leg:["hampton_bisti"],n:"42 mi；Farmington 出发前加满油、买好午餐；最后 2 mi 砾石路：Avis 禁非铺装路，干燥才走、≤15 mph，雨雪后泥路直接放弃"}),
+ B("10:00-12:15","play","Bisti Badlands：Cracked Eggs（单程 1.5 mi）+ Chocolate Hoodoos，上午侧光",{poi:"bisti",n:"无步道、几乎无信号：两部手机都下好 AllTrails / Gaia 轨迹，停车场打 GPS 点；今天不赶日落，12:15 掉头即可；当地救援一半出动在 Bisti，别离开轨迹"}),
+ B("12:15-15:35","drive","Bisti → NM-371 南 → Crownpoint → Thoreau 上 I-40 东 → Albuquerque → Tramway Blvd → Sandia Peak Tramway",{leg:["bisti_sandiatram"],n:"约 180 mi · 3.3 h，不回 Farmington；NM-371 Crownpoint 段保留地无服务，Thoreau / Grants（I-40 exit 85）加油、快餐 15 min；Old Town 今天不去了"}),
+ B("15:35-17:50","play","Sandia Peak 缆车上山看日落（4.4 km 索道，山顶 3,163 m 俯瞰全城）",{poi:"sandiatram",n:"票网上提前买（会售罄，另收 $3.75 场地费/票），12/30 开到 20:00；山顶 TEN 3 餐厅 12/29–30 关门，带零食热水；山顶约 −10 °C 大风，15 min 从 1,500 m 升到 3,163 m 可能头晕，多喝水不空腹；日落 17:04，下山排队 20–30 min；大风停运（12/22 就停了一天）→ 改去 Old Town 逛 + 早点到 Tamaya"}),
  B("17:50-18:30","drive","缆车 → I-25 北 → US-550 西 → Tamaya",{leg:["sandiatram_tamaya"],n:"19 mi · 35 min，天黑开"}),
  B("18:30-19:00","log","入住 Hyatt Regency Tamaya（Trip.com 已订预付；到店付 resort fee $42.88）",{poi:"tamaya",n:"' + CK + '；Rio Grande 边的普韦布洛风格度假村，16:00 后入住；不含早餐"}),
- B("19:00-20:30","meal","晚餐：Corn Maiden（度假村内牛排，周三–日 17:30–21:00，OpenTable 订 19:00）",{poi:"tamaya",n:"Santa Ana Café 冬季不开；度假村离 Bernalillo 镇 15 min，外面选择少，不订就没饭吃"})],"城市日：Hampton 9:00 退房。想看 River of Lights（ABQ BioPark 灯展，本季到 1/3，12/31、1/1 不开，17–22 点，分时段票 $21 网上买）：买 17:00 档，缆车后去 BioPark（17 mi）18:25–19:40，再 25 mi 到 Tamaya 20:25，Corn Maiden 要订 20:30 最晚一桌，21:00 关门，很紧，默认不去");
+ B("19:00-20:30","meal","晚餐：Corn Maiden（度假村内牛排，周三–日 17:30–21:00，OpenTable 订 19:00）",{poi:"tamaya",n:"Santa Ana Café 冬季不开；度假村离 Bernalillo 镇 15 min，外面选择少，不订就没饭吃"})],"Bisti 上午 + 缆车日落：全天开车约 4.5 h。River of Lights（ABQ BioPark 灯展，本季到 1/3，12/31、1/1 不开，17–22 点，分时段票 $21）仍可选：买 17:00 档，缆车后去 BioPark 18:25–19:40，再到 Tamaya 20:25，Corn Maiden 要订 20:30，很紧，默认不去");
 const day_to_santafe=D("12/31","四","The Mystic Santa Fe","17:00",[
  B("09:10-09:55","meal","早餐：Tamaya 自助 $20/人，或 Bernalillo 镇上快餐 / 出发前买了带着",{poi:"tamaya",n:"订单不含早餐，下一顿要到 12:45"}),
  B("10:00-10:55","drive","Tamaya → US-550 → I-25 北 → Cerrillos Rd → Meow Wolf",{leg:["tamaya_meowwolf"],n:"47 mi · 50 min；Meow Wolf 就在进城的路边，顺路先去"}),
@@ -436,7 +495,7 @@ function renderCost(){
   const body=document.getElementById("costBody");
   body.innerHTML=Object.values(RENTAL).map(r=>`<h3 style="font-size:13.5px;margin:10px 0 2px">${r.title}</h3>
    <table><tr><th style="width:42%">项目</th><th style="width:16%">金额</th><th>说明</th></tr>
-   ${r.rows.map(x=>`<tr><td>${x.k}</td><td>${usd(x.v)}</td><td class="meta">${x.note||""}</td></tr>`).join("")}
+   ${r.rows.map(x=>`<tr><td>${x.k}</td><td data-l="金额">${usd(x.v)}</td><td data-l="说明" class="meta">${x.note||""}</td></tr>`).join("")}
    ${r.compare?`<tr><td><i>${r.compare.k}</i></td><td>${usd(r.compare.v)}</td><td class="meta">${r.compare.note}</td></tr>`:""}</table>
    <div class="meta">${r.quotedOn?"报价日期 "+r.quotedOn:"尚未查询报价"}</div>`).join("")+
    `<div class="meta" style="margin-top:10px">说明：Avis 公开价和谷歌员工租车 portal 的企业价不同，portal 价以用户自己跑的报价为准。Enterprise / National 机场之间的 one-way 通常不收 drop charge，可作对照。</div>`;
@@ -450,9 +509,9 @@ const GEAR=[
  {d:"12/25 五",where:"Scottsdale",t:"18 / 4 °C 晴",wear:"同上；泳池 / 温泉带泳衣。",ice:"no",note:""},
  {d:"12/26 六",where:"大峡谷南缘（2,100 m）",t:"6 / −5 °C 晴",wear:"羽绒服 + 抓绒 + 帽子手套；日落时体感 −5 °C 以下，脖套。",ice:"maybe",note:"Rim Trail 是铺装路，背阴处有冰；Hermit Rd 观景点台阶结冰，走路小心。"},
  {d:"12/27 日",where:"大峡谷 → Page",t:"6 / −6 °C 晴",wear:"上午同 12/26；下午 Page 稍暖（7 °C）。",ice:"yes",note:"Bright Angel 步道口到第一个隧道那段朝北，12 月常年压实的雪变冰，NPS 明确建议带 over-the-shoe 冰爪 + 登山杖。只走这一段也穿上，10 分钟就值。"},
- {d:"12/28 一",where:"Toadstool → Monument Valley",t:"2 / −7 °C 晴",wear:"白天羽绒服就够；<b>拍星空 19:30–21:30 约 −5 °C、有风体感 −10 °C</b>：羽绒 + 抓绒 + 保暖裤或加绒裤 + 厚袜 + 厚手套 + 暖宝宝 + 保温杯热水。",ice:"no",note:"Toadstool 和 17 英里环线都是干土路，用不上冰爪；相机电池低温掉电快，备 2 块放内兜。"},
- {d:"12/29 二",where:"Farmington / Bisti",t:"7 / −6 °C 晴",wear:"羽绒服 + 帽子手套；Bisti 日落后迅速到 0 °C 以下，走回停车场 45 min 要有头灯。",ice:"no",note:"Bisti 无雪，雨雪后是泥；预报全程干燥。硬规则 16:40 掉头，头灯戴头上。"},
- {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"山下秋装；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。River of Lights 露天走 1.5 h，约 −2 °C。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
+ {d:"12/28 一",where:"Toadstool → Monument Valley",t:"2 / −7 °C 晴",wear:"白天羽绒服就够；<b>拍星空 19:30–21:30 约 −5 °C、有风体感 −10 °C</b>：羽绒 + 抓绒 + 保暖裤或加绒裤 + 厚袜 + 厚手套 + 暖宝宝 + 保温杯热水。",ice:"no",note:"Toadstool 是干土路，用不上冰爪；相机电池低温掉电快，备 2 块放内兜。"},
+ {d:"12/29 二",where:"Farmington / Bisti",t:"7 / −6 °C 晴",wear:"向导车早上 9:00 出发约 −5 °C，敞篷车风大：全套保暖 + 脖套 + 厚手套；下午 Farmington 7 °C 羽绒服即可。",ice:"no",note:"Bisti 挪到 12/30 上午 10:00–12:15，无雪，雨雪后是泥；预报全程干燥。"},
+ {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"上午 Bisti 走 2 h：羽绒 + 帽子手套，登山鞋；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
  {d:"12/31 四",where:"Santa Fe（2,100 m）",t:"6 / −8 °C 估",wear:"白天羽绒服 + 帽子手套，走路多鞋要舒服；<b>Plaza 跨年 20:00–00:15 约 −5 至 −8 °C</b>：全套保暖 + 暖宝宝 + 厚袜，站着不动比爬山冷得多。",ice:"maybe",note:"12/22–23 Santa Fe 有雪，人行道背阴处可能留冰，老城石板路滑；冰爪放包里备用。"},
  {d:"1/1 五",where:"White Sands",t:"12 / −5 °C 晴 估",wear:"下午沙丘晒、风大：薄羽绒 / 抓绒 + 防风壳 + <b>墨镜必备</b>（白沙反光刺眼）+ 防晒；日落后 15 min 掉到 5 °C 以下。鞋会进沙，准备可倒沙的鞋或凉拖换。",ice:"no",note:"沙丘不结冰；带滑沙板（游客中心买 / 租）。"},
  {d:"1/2 六",where:"Cloudcroft（2,600 m）→ Carlsbad Caverns",t:"Cloudcroft 约 0 °C；Carlsbad 15 / −3 °C 估",wear:"Cloudcroft 停 25 min 穿羽绒；<b>洞内恒温 13 °C、湿度大</b>：抓绒或薄外套 + 抓地好的鞋（Natural Entrance 1.2 mi 下坡，湿滑）。",ice:"no",note:"Cloudcroft 有雪，但只在镇上走，不用冰爪。"},
@@ -482,11 +541,11 @@ function renderGear(){
   const cls={yes:"yes",maybe:"maybe",no:"no"},txt={yes:"要穿",maybe:"带着备用",no:"用不上"};
   body.innerHTML=`<div class="meta">结论：<b>带一副轻便冰爪（每人一副），不用登山冰爪。</b>每段路前一晚必看：az511.gov（AZ）、nmroads.com（NM，1-800-432-4269）、weather.gov/fgz · abq · epz · maf；1/2 早 7:00 US-82 不是 Fair 就走 US-70。真正要穿的只有 12/27 大峡谷 Bright Angel 步道口那段结冰路；Sandia 山顶和 Santa Fe 雪后人行道备用。其余步道都是干土、沙地或铺装路。<br>温度为 NWS 预报（2026-12-22 拉取，覆盖到 12/29），12/30 起是气候平均值，标「估」；出发前一天再看 weather.gov。全程预报干燥无雨雪，但夜间普遍 −5 至 −8 °C，高海拔点白天也在 0 °C 上下。</div>
   <h4>逐日穿什么</h4>
-  <table><tr><th style="width:62px">日期</th><th style="width:150px">地点</th><th style="width:140px">气温 高 / 低</th><th>穿什么</th><th style="width:70px">冰爪</th><th>说明</th></tr>
-  ${GEAR.map(g=>`<tr><td>${g.d}</td><td>${g.where}</td><td>${g.t}</td><td>${g.wear}</td><td class="${cls[g.ice]}">${txt[g.ice]}</td><td class="meta">${g.note}</td></tr>`).join("")}
+  <table><tr><th style="width:200px">日期 · 地点</th><th style="width:140px">气温 高 / 低</th><th>穿什么</th><th style="width:70px">冰爪</th><th>说明</th></tr>
+  ${GEAR.map(g=>`<tr><td data-l="日期">${g.d} · ${g.where}</td><td data-l="气温">${g.t}</td><td data-l="穿什么">${g.wear}</td><td data-l="冰爪" class="${cls[g.ice]}">${txt[g.ice]}</td><td data-l="说明" class="meta">${g.note}</td></tr>`).join("")}
   </table>
   <h4>打包清单（两人）</h4>
-  <table><tr><th style="width:42%">带什么</th><th>为什么 / 哪天用</th></tr>${PACK.map(([a,b])=>`<tr><td>${a}</td><td class="meta">${b}</td></tr>`).join("")}</table>
+  <table><tr><th style="width:42%">带什么</th><th>为什么 / 哪天用</th></tr>${PACK.map(([a,b])=>`<tr><td>${a}</td><td data-l="为什么" class="meta">${b}</td></tr>`).join("")}</table>
   <div class="meta">来源：NPS 大峡谷冬季徒步页（建议 over-the-shoe traction devices + 登山杖，Bright Angel 前几英里常年冰）；Sandia Peak 官网（山顶比市区低 8–17 °C，大风停运）；NWS api.weather.gov 点预报。</div>`;
 }
 document.getElementById("gearBtn").onclick=()=>{renderGear();document.getElementById("gear").hidden=false};
@@ -628,7 +687,7 @@ function renderSide(){
   ${d.note?`<div class="note">${d.note}</div>`:""}
   <ul class="sched">${d.blocks.map((b,j)=>`<li data-j="${j}"><span class="t">${b.t.replace("-","–")}</span><span class="dot" style="background:var(${TYPE[b.type][1]})"></span><span>${b.title}${b.n?`<br><span class="n">${b.n}</span>`:""}${b.leg?`<br><span class="n">${b.leg.map(id=>ROUTES[id]?ROUTES[id].mi+" mi":"").join(" + ")}</span>`:""}</span></li>`).join("")}</ul>`;
   el.querySelectorAll("li").forEach(li=>{const b=d.blocks[li.dataset.j];
-    li.onmouseenter=()=>{highlight(b,true);li.classList.add("hl")};li.onmouseleave=()=>{highlight(null);li.classList.remove("hl")};li.onclick=()=>focusBlock(b)});
+    li.onmouseenter=()=>{highlight(b,true);li.classList.add("hl")};li.onmouseleave=()=>{highlight(null);li.classList.remove("hl")};li.onclick=()=>{focusBlock(b);if(matchMedia("(max-width:600px)").matches)document.getElementById("map").scrollIntoView({behavior:"smooth",block:"start"})}});
 }
 
 /* ===================== 时间轴（甘特） ===================== */
