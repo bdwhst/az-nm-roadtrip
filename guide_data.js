@@ -121,7 +121,7 @@ window.GUIDES={
    X("亏 230 刀！大峡谷别乱停车","US交通顾问Elina","https://www.xiaohongshu.com/explore/6a3e9085000000000f01476f"),
    W("NPS: Desert View Drive","National Park Service","https://home.nps.gov/grca/planyourvisit/desert-view-drive.htm")]},
  bosque:{name:"Bosque del Apache（看候鸟）",img:"bosque_del_apache",status:"web",updated:"2026-12-30",
-  summary:"元旦中午找沙丘鹤和雪雁。先用望远镜扫一遍水边和田地，找灰色长腿的鹤和成群的白色雁。清晨和黄昏鸟群最活跃，中午更适合看它们觅食、休息。",
+  summary:"元旦 07:30 从 Santa Fe 出发，预计 10:00–11:30 观鸟。用望远镜扫一遍水边和田地，找正在觅食、休息的沙丘鹤和雪雁。午餐后 12:00 出发去白沙。",
   tips:[
    "走 I-25 南行，从 139 号出口到 San Antonio，沿 US-380 向东，在闪灯路口右转上 NM-1。导航到游客中心（1001 State Highway 1, San Antonio, NM）。",
    "沿途先看 NM-1 旁的 Wetland Roost。有水、有鸟就停在指定停车区。水位会变，若没看到鸟，去游客中心问当天哪处湿地或田地有鸟群，优先选能步行到的观景点。",
