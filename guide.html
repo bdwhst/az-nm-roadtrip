@@ -33,7 +33,6 @@ ul.tips{padding-left:20px;margin:0}ul.tips li{margin:6px 0}
 ul.src{list-style:none;padding:0;margin:0}ul.src li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
 ul.src a{color:var(--stay);text-decoration:none}ul.src a:hover{text-decoration:underline}
 ul.src .a{color:var(--ink3);font-size:12px}
-.pending{color:var(--ink3);font-style:italic;font-size:12.5px;margin-top:6px}
 .empty{color:var(--ink3);padding:40px 0;text-align:center}
 @media (max-width:760px){
   html,body{height:auto;overflow:auto;-webkit-text-size-adjust:100%}
@@ -60,25 +59,27 @@ ul.src .a{color:var(--ink3);font-size:12px}
   <nav id="nav"></nav>
   <main id="main"></main>
 </div>
-<script src="guide_data.js"></script>
+<script src="guide_data.js?v=20261230"></script>
 <script>
-const ORDER=["papago","boynton","mather","hopi","desertview","horseshoe","toadstool","wahweap","whitepocket","mvview","forrestgump","fourcorners","shiprock","bisti","ahshislepah","valleyofdreams","abq","santafe","bandelier","whitesands","cloudcroft","caverns","guadalupe"];
+const ORDER=["papago","boynton","mather","hopi","desertview","horseshoe","toadstool","wahweap","whitepocket","mvview","forrestgump","fourcorners","shiprock","bisti","ahshislepah","valleyofdreams","abq","santafe","bandelier","bosque","whitesands","cloudcroft","caverns","guadalupe"];
 const keys=ORDER.filter(k=>GUIDES[k]).concat(Object.keys(GUIDES).filter(k=>!ORDER.includes(k)));
 const nav=document.getElementById("nav"),main=document.getElementById("main");
 nav.innerHTML=keys.map(k=>{const g=GUIDES[k];return `<a href="#${k}" data-k="${k}">${g.img?`<img src="images/mini/${g.img}.jpg" alt="">`:`<span class="ph"></span>`}<span>${g.name}<small>${g.status==="xhs"?"小红书 "+g.sources.filter(s=>s.s==="xhs").length+" 篇":"网页资料"}</small></span></a>`}).join("");
 function render(){
   const k=decodeURIComponent(location.hash.slice(1))||keys[0];
   nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
+  const active=nav.querySelector(".on");
+  if(active && nav.scrollWidth>nav.clientWidth)nav.scrollLeft=active.offsetLeft+(active.offsetWidth-nav.clientWidth)/2;
+  else if(active && nav.scrollHeight>nav.clientHeight)active.scrollIntoView({block:"nearest"});
   const g=GUIDES[k];
   if(!g){main.innerHTML=`<div class="empty">这个地点还没有攻略。<br><a href="#${keys[0]}">看看其他景点</a></div>`;return}
   const xhs=g.sources.filter(s=>s.s==="xhs"),web=g.sources.filter(s=>s.s==="web");
   main.innerHTML=`<div class="hero">${g.img?`<a href="images/${g.img}.jpg" target="_blank"><img src="images/thumbs/${g.img}.jpg" alt=""></a>`:""}
-    <div><h2>${g.name}</h2><div class="meta">${g.status==="xhs"?`<span class="tag xhs">小红书</span> 精读 ${xhs.filter(s=>!/未精读/.test(s.t)).length} 篇`:`<span class="tag web">网页</span> 小红书待补`} · 更新 ${g.updated}</div>
+    <div><h2>${g.name}</h2><div class="meta">${g.status==="xhs"?`<span class="tag xhs">小红书</span> 精读 ${xhs.filter(s=>!/未精读/.test(s.t)).length} 篇`:`<span class="tag web">网页</span> 资料来源见下方`} · 更新 ${g.updated}</div>
     <div class="summary">${g.summary}</div></div></div>
     <h3>要点</h3><ul class="tips">${g.tips.map(t=>`<li>${t}</li>`).join("")}</ul>
     ${xhs.length?`<h3>小红书原帖</h3><ul class="src">${xhs.map(s=>`<li><span class="tag xhs">小红书</span> <a href="${s.u}" target="_blank" rel="noopener">${s.t}</a> <span class="a">· @${s.a}</span></li>`).join("")}</ul>`:""}
-    ${web.length?`<h3>网页资料</h3><ul class="src">${web.map(s=>`<li><span class="tag web">网页</span> <a href="${s.u}" target="_blank" rel="noopener">${s.t}</a> <span class="a">· ${s.a}</span></li>`).join("")}</ul>`:""}
-    ${g.status!=="xhs"?`<div class="pending">小红书上没有单独写这个点的笔记，以上为 BLM 等网页资料。</div>`:""}`;
+    ${web.length?`<h3>网页资料</h3><ul class="src">${web.map(s=>`<li><span class="tag web">网页</span> <a href="${s.u}" target="_blank" rel="noopener">${s.t}</a> <span class="a">· ${s.a}</span></li>`).join("")}</ul>`:""}`;
   main.scrollTop=0;
 }
 addEventListener("hashchange",render);render();

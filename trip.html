@@ -43,6 +43,7 @@ html,body{margin:0;height:100%;font-family:-apple-system,"PingFang SC","Noto San
 .sched .t{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
 .sched .dot{width:10px;height:10px;border-radius:3px;margin-top:4px}
 .sched .n{color:var(--ink3);font-size:12px}
+.note a{color:var(--stay);text-underline-offset:2px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:10px 0;color:var(--ink2)}
 #map{grid-area:map;min-height:0}
 #gantt{grid-area:gantt;border-top:1px solid var(--line);background:var(--panel);padding:6px 16px 10px;overflow:auto;max-height:42vh}
@@ -183,7 +184,7 @@ html,body{margin:0;height:100%;font-family:-apple-system,"PingFang SC","Noto San
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="trip_routes.js"></script>
+<script src="trip_routes.js?v=20261230"></script>
 <script>
 /* ===================== 数据：地点 ===================== */
 const POI={
@@ -214,6 +215,7 @@ const POI={
  ahshislepah:{n:"Ah-Shi-Sle-Pah 停车场（约）",ll:[36.1517,-107.9620],img:"ah_shi_sle_pah"},
  valleyofdreams:{n:"Valley of Dreams 停车场（约）",ll:[36.1670,-108.0440],img:"valley_of_dreams"},
  santafe:{n:"Santa Fe Plaza",ll:[35.6870,-105.9378],img:"santa_fe_plaza",kind:"stay"},
+ bosque:{n:"Bosque del Apache · 游客中心（看候鸟）",ll:[33.804777,-106.890917],img:"bosque_del_apache"},
  bandelier:{n:"Bandelier National Monument（可选）",ll:[35.7789,-106.2708],img:"bandelier"},
  alamogordo:{n:"Alamogordo",ll:[32.8995,-105.9603],kind:"stay"},
  whitesands:{n:"White Sands 游客中心",ll:[32.7797,-106.1725],img:"white_sands"},
@@ -254,7 +256,7 @@ const D=(date,dow,stay,sunset,blocks,note)=>({date,dow,stay,sunset,blocks,note})
 const RD=(d,date,dow,note)=>Object.assign({},d,{date,dow},note!==undefined?{note}:{}); // 同一天内容换个日期（方案 B 整体后移一天）
 
 const day_phx_arrive=(car)=>D("12/24","四","Scottsdale（Omni Montelucia）","17:24",[
- B("19:05-19:50","log","PHX 落地 · 取车"+car,{poi:"phx",n:"已订 WN3864：SJC 16:15 → PHX 19:05（山地时间）；Avis 已订 19:30 取车，中型 SUV（Mazda CX-50 级），机场店 24 h。下机 → Sky Train 8 min 到租车中心 → 柜台，实际约 20:00 拿到车。取车时：问含多少英里（合同有 $0.20/mi 超里程条款，全程 1,784 mi）、有没有 AWD、备胎是否全尺寸；Avis 合同禁止非铺装路，土路出事 LDW 失效"}),
+ B("19:05-19:50","log","PHX 落地 · 取车"+car,{poi:"phx",n:"已订 WN3864：SJC 16:15 → PHX 19:05（山地时间）；Avis 已订 19:30 取车，中型 SUV（Mazda CX-50 级），机场店 24 h。下机 → Sky Train 8 min 到租车中心 → 柜台，实际约 20:00 拿到车。取车时：问含多少英里（合同有 $0.20/mi 超里程条款，里程见全程总览）、有没有 AWD、备胎是否全尺寸；Avis 合同禁止非铺装路，土路出事 LDW 失效"}),
  B("19:50-20:20","drive","PHX → AZ-51 → Omni Scottsdale Resort at Montelucia",{leg:["phx_omni"],n:"8.6 mi · 20 min"}),
  B("20:20-20:45","log","入住（Chase Travel 已订两晚，12/26 退房）",{poi:"omni",n:"同行人办入住、带订房卡，备好 Chase 行程单；Chase The Edit：两人每日早餐、$100 消费额度、有房升级；自助停车 $30/晚另付"}),
  B("20:45-21:45","meal","晚餐（酒店 Mbar 开得晚；Prado 查末单时间）",{poi:"omni",n:"实际 21:00 左右才能坐下；不行就机场附近买了带回"})],"落地日：19:05 落地，只开 20 分钟，到酒店直接睡");
@@ -391,12 +393,23 @@ const day_to_santafe=D("12/31","四","The Mystic Santa Fe","17:00",[
  B("18:00-18:30","drive","The Mystic → 老城（跨年晚餐）",{leg:["mystic_santafe"],n:"Plaza 四周 12/31 早 7:00 起封路，Water St / Sandoval 停车楼 18:00 后可能满，留 30 min；司机不喝酒就开车，喝就打车（Uber 约 $12，散场溢价 + 等 20 min）"}),
  B("18:30-19:45","meal","跨年晚餐（选 Plaza 步行可达的，现在就订）",{poi:"santafe"}),
  B("20:00-22:00","play","New Year's Eve on the Plaza：免费，现场乐队、食物车、取暖站；午夜 Zia Rising 倒数 + 烟花",{poi:"santafe",n:"20:00 开始，23:45 倒数，午夜 Zia 升起 + La Fonda 楼顶烟花；禁酒；有 piñon 篝火取暖点和热可可。海拔 2,100 m + 严寒 + 酒精叠加，多喝水；建议 22:00 回酒店暖和、23:30 再来倒数，或看完乐队就回；想打车 23:30 前叫"})],"跨年在 Santa Fe：酒店在 Cerrillos Rd 南边，去老城要开 10 min；Plaza 周边 12/31 晚上封路，车停 Water St / Sandoval 停车楼；晚餐要提前订");
-const day_santafe_to_alamogordo=D("1/1","五","Home2 Suites Alamogordo","17:09",[
- B("10:00-14:15","drive","The Mystic → I-25 → US-285 南 → Clines Corners → Vaughn → US-54 → Carrizozo → Alamogordo",{leg:["mystic_alamogordo"],n:"232 mi · 4 h 含一次停留。出发前 Cerrillos Rd 加满油，Clines Corners 旅行中心（365 天开）再补，之后别指望 Vaughn / Corona（元旦加油站可能关）；午餐出发前买好；信号断断续续。前一晚看 nmroads.com：US-285 或 US-54 封闭 / Severe → 改 I-25 → Socorro → US-380 → Carrizozo。跨年后司机至少睡 6 h，这段直路最容易犯困；Alamogordo 不进城直接去白沙"}),
- B("14:15-14:40","drive","→ White Sands 入口（US-70 西）",{leg:["home2_whitesands"]}),
- B("14:40-17:50","play","White Sands：Dune Life Nature Trail → Interdune Boardwalk → Dunes Drive 尽头爬沙丘、滑沙、看日落",{poi:"whitesands",n:"日落 17:09，Dunes Drive 1 月 7:00–18:00（18:00 前出）；元旦开园，年票可用（$25/车）；游客中心元旦不一定开，滑沙板前一天在 Alamogordo Walmart 买；12/31 再刷 nps.gov/whsa/planyourvisit/park-closures.htm 看导弹试验封路（US-70 封路电话 575-678-1178）"}),
- B("17:50-18:15","drive","回 Alamogordo，入住 Home2 Suites",{leg:["whitesands_home2"],n:"同行人办入住、带订房卡；Hilton 已订 $160.22；含早餐"}),
- B("18:30-20:00","meal","元旦晚餐",{poi:"home2"})],"元旦：昨晚熬夜的话晚点出发也行，白沙 15:30 前到就够看日落；明早 US-82 看路况决定走不走 Cloudcroft");
+const day_santafe_to_alamogordo=D("1/1","五","Home2 Suites Alamogordo","17:00",[
+ B("10:00-12:30","drive","The Mystic → I-25 南 → Socorro → Bosque del Apache",{leg:["mystic_bosque"],n:"早餐后加满油，带上简餐。139 号出口下，沿 US-380 向东到 San Antonio，在闪灯路口右转上 NM-1，往南约 8 英里到游客中心。"}),
+ B("12:30-13:00","play","看候鸟 · Bosque del Apache 国家野生动物保护区",{poi:"bosque",n:"沿 NM-1 先看 Wetland Roost，在指定停车区用望远镜找沙丘鹤和雪雁。若水少鸟少，就到游客中心问附近的观鸟点。不走碎石环线。元旦户外开放，$5/车，联邦年票可用。"}),
+ B("13:00-13:15","meal","游客中心附近吃自带午餐、休息",{poi:"bosque"}),
+ B("13:15-16:00","drive","NM-1 北返 → US-380 东 → Carrizozo → US-54 南 → US-70 西 → 白沙",{leg:["bosque_whitesands"],n:"先去 White Sands，日落后再办入住。出发前看导航预计到达时间，元旦傍晚入园可能排长队。"}),
+ B("16:00-16:30","log","White Sands 排队入园、停车",{poi:"whitesands",n:"元旦开放，$25/车，联邦年票可用。进门确认当天关门时间。排队久就缩短散步，在靠近入口的沙丘看日落。"}),
+ B("16:30-17:05","play","白沙看日落 · Dune Life Nature Trail 附近",{poi:"whitesands",n:"从步道口沿路标短走，留在停车场附近，约 17:00 看日落。不走完整环线，不往 Dunes Drive 深处开。"}),
+ B("17:05-17:20","log","回车、驶出白沙大门",{poi:"whitesands",n:"冬季公园在当地日落后约 30 分钟关闭，目标 17:20 前出园，以入口告示为准。"}),
+ B("17:20-17:50","drive","白沙 → Alamogordo · Home2 Suites",{leg:["whitesands_home2"]}),
+ B("17:50-18:15","log","入住 Home2 Suites",{poi:"home2",n:"同行人办入住、带订房卡。Hilton 已订 $160.22，含早餐。"}),
+ B("18:30-20:00","meal","元旦晚餐",{poi:"home2"})],
+ `中午在 Bosque del Apache 看候鸟，<b>13:15 前离开</b>，给白沙日落留时间。若能提前到 09:00 出发，可观鸟 1 小时，约 15:30 到白沙。
+ <br><a href="guide.html#bosque" target="_blank" rel="noopener">观鸟攻略</a> ·
+ <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${POI.bosque.ll}&amp;travelmode=driving" target="_blank" rel="noopener">导航去观鸟</a> ·
+ <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${POI.whitesands.ll}&amp;waypoints=Carrizozo,NM&amp;travelmode=driving" target="_blank" rel="noopener">导航去白沙</a>
+ <br><a href="https://www.nps.gov/whsa/planyourvisit/park-closures.htm" target="_blank" rel="noopener">白沙封路公告</a> ·
+ <a href="https://www.nmroads.com/" target="_blank" rel="noopener">路况</a>`);
 const day_alamogordo_caverns=D("1/2","六","Comfort Suites Carlsbad","17:03",[
  B("09:00-09:35","drive","Alamogordo → US-82 上山 → Cloudcroft（16 mi 爬升 1,300 m，有隧道）",{leg:["home2_cloudcroft"],n:"硬规则：7:00 看 nmroads.com，US-82 Alamogordo–Cloudcroft 不是 Fair（Difficult / Severe / chains）→ 不走，直接 US-70 经 Roswell 到 Carlsbad（205 mi · 3.5 h），13:15 的洞穴照样赶得上。租车不能装链。Cloudcroft–Mayhill 段鹿、麋鹿碰撞高发"}),
  B("09:35-09:45","play","Cloudcroft 路过停 10 min（山顶小镇，海拔 2,600 m）",{poi:"cloudcroft",n:"别超过 10 min，洞穴那头时间紧"}),
@@ -514,7 +527,7 @@ const GEAR=[
  {d:"12/29 二",where:"Farmington",t:"7 / −6 °C 晴",wear:"向导车早上 9:00 出发约 −5 °C，敞篷车风大：全套保暖 + 脖套 + 厚手套；下午 Farmington 7 °C 羽绒服即可。",ice:"no",note:"Bisti 不去了；Farmington 下午河边散步，羽绒服即可。"},
  {d:"12/30 三",where:"ABQ → Sandia Peak（3,163 m）→ Tamaya",t:"市区 8 / −3 °C 估；<b>山顶 −3 至 −8 °C，风大体感 −15 °C</b>",wear:"山下秋装；<b>上缆车前把所有保暖的都穿上</b>：羽绒 + 抓绒 + 帽子 + 厚手套 + 脖套，裤子加一层。",ice:"maybe",note:"山顶观景台会铲雪，但步道和台阶是冰雪；只在观景台拍照不用冰爪，想往 Crest Trail 走几步就穿。"},
  {d:"12/31 四",where:"Santa Fe（2,100 m）",t:"6 / −8 °C 估",wear:"白天羽绒服 + 帽子手套，走路多鞋要舒服；<b>Plaza 跨年 20:00–00:15 约 −5 至 −8 °C</b>：全套保暖 + 暖宝宝 + 厚袜，站着不动比爬山冷得多。",ice:"maybe",note:"12/22–23 Santa Fe 有雪，人行道背阴处可能留冰，老城石板路滑；冰爪放包里备用。"},
- {d:"1/1 五",where:"White Sands",t:"12 / −5 °C 晴 估",wear:"下午沙丘晒、风大：薄羽绒 / 抓绒 + 防风壳 + <b>墨镜必备</b>（白沙反光刺眼）+ 防晒；日落后 15 min 掉到 5 °C 以下。鞋会进沙，准备可倒沙的鞋或凉拖换。",ice:"no",note:"沙丘不结冰；带滑沙板（游客中心买 / 租）。"},
+ {d:"1/1 五",where:"Bosque del Apache → White Sands",t:"12 / −5 °C 估",wear:"观鸟时久站容易冷，带抓绒、防风外套和手套。下午白沙反光强，戴墨镜、涂防晒，日落前加一层。",ice:"no",note:"观鸟带望远镜或长焦镜头，年票随身带。白沙短走，穿方便倒沙的鞋。"},
  {d:"1/2 六",where:"Cloudcroft（2,600 m）→ Carlsbad Caverns",t:"Cloudcroft 约 0 °C；Carlsbad 15 / −3 °C 估",wear:"Cloudcroft 停 25 min 穿羽绒；<b>洞内恒温 13 °C、湿度大</b>：抓绒或薄外套 + 抓地好的鞋（Natural Entrance 1.2 mi 下坡，湿滑）。",ice:"no",note:"Cloudcroft 有雪，但只在镇上走，不用冰爪。"},
  {d:"1/3 日",where:"Guadalupe Mtns → El Paso",t:"Guadalupe 10 / −1 °C；El Paso 13 °C 估",wear:"Devil's Hall 干燥但<b>风极大</b>（常有 80 km/h 阵风）：防风壳 + 抓绒 + 帽子要系紧；El Paso 晚餐换回常服。",ice:"no",note:"Devil's Hall 走干河床巨石，要踝部支撑的鞋，用不上冰爪。"}
 ];
@@ -530,12 +543,12 @@ const PACK=[
  ["头灯 ×2","纪念碑谷夜里走回酒店、Bisti 日落后回停车场、Devil's Hall 万一晚了。"],
  ["保温杯 ×2","星空和缆车山顶热水续命；酒店早餐灌好。"],
  ["相机：备用电池 ≥2、三脚架、快门线 / 手机 App、镜头布","低温掉电快，电池贴身放；星空参数见 12/28 备注。"],
- ["水 4 L 装车上、小零食","Vaughn、Carrizozo、Cameron 一带吃的少，干燥脱水比冷更先找上门。"],
+ ["水 4 L 装车上、小零食","1/1 带好午餐，观鸟后吃。Carrizozo、Cameron 一带餐饮选择少。"],
  ["离线地图（Google 离线 + Gaia/AllTrails 轨迹：Bisti、Devil's Hall）","Bisti、纪念碑谷、White Sands 内部信号弱或没有。"],
  ["证件：驾照 + 订房人本人和订房的卡","除 The View 外所有酒店在同行人名下，入住要本人到场出示卡。"],
  ["车内应急包：刮冰铲 + 冬季玻璃水、2 条应急保温毯、补胎液 + 12 V 打气泵、纸质地图（Benchmark / AAA）、可选便携启动电源","Phoenix 取的租车大概率没有刮冰铲，12/26 Flagstaff Walmart 一次买齐；US-285 / US-550 / US-62 任何一段抛锚都是 −5 °C 以下等 1–2 h 救援；Avis 禁非铺装路，土路崩石爆胎自赔，补胎液是最便宜的保险。油表硬规则：保留地和 NM 乡间路低于一半就加。iPhone 14+ 提前看一遍卫星 SOS 演示"],
  ["泡沫坐垫 1 块","纪念碑谷拍星空站 2 h 踩着隔冷。"],
- ["小东西：滑沙板（1/1 前一天 Alamogordo Walmart 买，白沙游客中心元旦不一定开）、现金 $80（纪念碑谷门票 $35、Horseshoe Bend $10 节假日只收现金、小费）、充电宝、车充","纪念碑谷门票只收现场支付，部分收费亭不收卡。"]
+ ["小东西：望远镜或长焦镜头（1/1 看候鸟）、现金 $80（纪念碑谷门票 $35、Horseshoe Bend $10 节假日只收现金、小费）、充电宝、车充","纪念碑谷门票只收现场支付，部分收费亭不收卡。"]
 ];
 function renderGear(){
   const body=document.getElementById("gearBody");
@@ -718,6 +731,11 @@ function renderTop(){
   const P=PLANS[plan];
   document.getElementById("days").innerHTML=`<button class="${dayIdx===-1?"on":""}" data-d="-1">全程</button>`+P.days.map((d,i)=>`<button class="${dayIdx===i?"on":""}" data-d="${i}">${d.date}</button>`).join("");
   document.querySelectorAll("#days button").forEach(b=>b.onclick=()=>select(Number(b.dataset.d)));
+  const bar=document.getElementById("days"), active=bar.querySelector(".on");
+  if(active && bar.scrollWidth>bar.clientWidth){
+    const offset=active.getBoundingClientRect().left-bar.getBoundingClientRect().left;
+    bar.scrollLeft+=offset+(active.offsetWidth-bar.clientWidth)/2;
+  }
 }
 function select(i){dayIdx=i;renderAll()}
 function renderAll(){renderTop();renderSide();renderGantt();draw();history.replaceState(null,"",`?plan=${plan}${dayIdx>=0?"&day="+dayIdx:""}`)}

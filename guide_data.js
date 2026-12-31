@@ -1,5 +1,5 @@
 // 景点攻略数据。s: "xhs" = 小红书笔记（通过 x-mcp 搜索并精读）, "web" = 网页资料。
-// status: "xhs" = 已有小红书实测汇总; "web" = 小红书上没有单独写该点的笔记，用网页资料。
+// status: "xhs" = 已有小红书实测汇总，"web" = 网页资料。
 const X=(t,a,u)=>({t,a,u,s:"xhs"}), W=(t,a,u)=>({t,a,u,s:"web"});
 window.GUIDES={
  wahweap:{name:"Lake Powell 鲍威尔湖（Wahweap Overlook / Lone Rock Beach）",img:"wahweap_overlook",status:"xhs",updated:"2026-11-04",
@@ -120,17 +120,36 @@ window.GUIDES={
    X("大峡谷国家公园-沙漠景观瞭望塔","顾译笑啐小地瓜","https://www.xiaohongshu.com/explore/69c710d5000000001a033f9b"),
    X("亏 230 刀！大峡谷别乱停车","US交通顾问Elina","https://www.xiaohongshu.com/explore/6a3e9085000000000f01476f"),
    W("NPS: Desert View Drive","National Park Service","https://home.nps.gov/grca/planyourvisit/desert-view-drive.htm")]},
- whitesands:{name:"White Sands（白沙国家公园）",img:"white_sands",status:"xhs",updated:"2026-11-05",
-  summary:"世界唯一石膏白沙海。挨着导弹基地，可能临时封路演习，出发前上 NPS 官网查。日落后约 1 小时关门，门口大门一般晚半小时关。景色单一，2–3 小时够。",
+ bosque:{name:"Bosque del Apache（看候鸟）",img:"bosque_del_apache",status:"web",updated:"2026-12-30",
+  summary:"元旦中午找沙丘鹤和雪雁。先用望远镜扫一遍水边和田地，找灰色长腿的鹤和成群的白色雁。清晨和黄昏鸟群最活跃，中午更适合看它们觅食、休息。",
   tips:[
-   "临近日落门口排队越来越长，建议提前到（有博主说提前 3 小时）。周五到周日有免费 Ranger sunset tour，官网有时间，强烈推荐。",
+   "走 I-25 南行，从 139 号出口到 San Antonio，沿 US-380 向东，在闪灯路口右转上 NM-1。导航到游客中心（1001 State Highway 1, San Antonio, NM）。",
+   "沿途先看 NM-1 旁的 Wetland Roost。有水、有鸟就停在指定停车区。水位会变，若没看到鸟，去游客中心问当天哪处湿地或田地有鸟群，优先选能步行到的观景点。",
+   "自驾环线全程约 12 英里，有碎石路。这次不绕环线。带望远镜或长焦镜头，安静等候，别靠近、追赶或投喂鸟群。",
+   "保护区户外区域元旦照常开放，从日出前 1 小时到日落后 1 小时。私家车每天 $5，America the Beautiful 年票可用。游客中心电话 (575) 835-1828。",
+   "去白沙要沿 NM-1 原路向北回 San Antonio，再转 US-380 东行，经 Carrizozo 上 US-54 南行，最后走 US-70 西行。出发前查白沙临时封路和关门时间。"],
+  sources:[
+   W("导航到保护区游客中心","Google Maps","https://www.google.com/maps/dir/?api=1&destination=33.804777,-106.890917&travelmode=driving"),
+   W("导航到白沙游客中心（经 Carrizozo）","Google Maps","https://www.google.com/maps/dir/?api=1&destination=32.7797,-106.1725&waypoints=Carrizozo,NM&travelmode=driving"),
+   W("开放时间、年票与园区地图","USFWS","https://www.fws.gov/refuge/bosque-del-apache"),
+   W("观鸟建议","USFWS","https://www.fws.gov/locations/bosque-del-apache-national-wildlife-refuge/birding"),
+   W("自驾环线路况","USFWS","https://www.fws.gov/locations/bosque-del-apache-national-wildlife-refuge/auto-tour"),
+   W("Wetland Roost 的水位与鸟群分布","USFWS","https://www.fws.gov/story/2022-08/reshaping-bosque-del-apache-climate-ready-future"),
+   W("保护区水鸟照片（公有领域）","Ryan Hagerty / USFWS","https://www.fws.gov/media/bosque-del-apache-waterfowl")]},
+ whitesands:{name:"White Sands（白沙国家公园）",img:"white_sands",status:"xhs",updated:"2026-12-30",
+  summary:"白色石膏沙丘在日落前光影最清楚。冬季公园在当地日落约 30 分钟后关闭，园内日落比 Alamogordo 预报早约 8 分钟。元旦按 17:00 左右日落、17:20 前出园来排，实际关门时间看入口告示。",
+  tips:[
+   "元旦临近日落入园可能排长队。时间紧就选 Dune Life Nature Trail 入口附近的沙丘，沿步道短走后回停车区。Dunes Drive 3–5.5 英里为安全管制路段，按标志通行，不停车、不下车。",
    "滑沙：游客中心 gift shop 租，塑料盆租 $15 押金 $10 必须打蜡 $2.99；滑板租 $25 押金 $75 不用打蜡，更好滑。游客中心租的要在日落前还，想玩到日落在 Alamogordo 酒店或附近店租。最陡的坡在 Alkali Flat Trailhead 一带，看哪里有滑沙印子就去哪。",
    "一定带水、墨镜、防晒：白沙反光极强，玩的时候不觉得累但很容易脱水。光脚踩白沙很冷且有植被会割脚，备拖鞋。",
-   "园区无信号、沙丘里容易迷路：下载离线地图，别离停车点太远，靠路标和脚印。",
+   "提前下载离线地图，别离停车点太远。按步道标杆走，风沙遮住前方标杆就原路返回。",
    "内圈公路环一圈约 20 分钟；靠里面的沙丘更大更好滑，入口附近的太小。游客中心厕所口碑很差，有心理准备。",
    "边检：US-54 从 El Paso 往北到白沙门口有边检站，从 ELP 出城基本都会遇到。非公民带护照和身份文件（F-1 带 I-20，H-1B 带 I-797、I-94，绿卡也要出示）。地图搜 US Patrol Checkpoint 可看分布。",
    "白沙到 Cloudcroft 不到 1 小时，森林小镇安静安全，能看到麋鹿；去 Carlsbad 的话可以住那里。"],
   sources:[
+   W("公园开放时间","NPS","https://www.nps.gov/whsa/planyourvisit/hours.htm"),
+   W("路况、入园提醒与安全管制路段","NPS","https://www.nps.gov/whsa/planyourvisit/conditions.htm"),
+   W("导弹试验临时闭园与 US-70 封路","NPS","https://www.nps.gov/whsa/planyourvisit/park-closures.htm"),
    {t:"世界唯一白沙海！新墨西哥白沙公园攻略",a:"ARRONSHI",u:"https://www.xiaohongshu.com/explore/69c5cacb000000002200fd17",s:"xhs"},
    {t:"White Sands 白沙公园 NP 3 小时速刷攻略",a:"hssssss",u:"https://www.xiaohongshu.com/explore/681c29f50000000023001494",s:"xhs"},
    {t:"白沙国家公园带证件！！边检站汇总",a:"一闪一闪亮晶晶",u:"https://www.xiaohongshu.com/explore/69542d27000000001e00bb94",s:"xhs"},
